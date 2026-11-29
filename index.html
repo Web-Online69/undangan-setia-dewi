@@ -41,6 +41,7 @@ footer{padding:37px 20px 42px;background:#375f64;color:white;text-align:center}f
 <a class="pill" href="#undangan" id="openInvitation">Buka Undangan</a>
 </div>
 </header>
+<audio id="weddingMusic" preload="none" loop hidden aria-hidden="true"><source src="assets/anugerah-terindah-saxophone.m4a" type="audio/mp4"></audio>
 <nav class="nav" aria-label="Navigasi undangan"><div class="nav-inner"><a href="#undangan">Undangan</a><a href="#acara">Acara</a><a href="#kisah">Kisah</a><a href="#lokasi">Lokasi</a><a href="#hadiah">Hadiah</a><a href="#buku-tamu">Buku Tamu</a></div></nav>
 <main>
 <section class="section intro" id="undangan"><div class="wrap center">
@@ -102,6 +103,16 @@ function renderComments(rows){comments.replaceChildren();if(!rows.length){showEm
 async function loadComments(){const result=await db.from(TABLE_NAME).select("id,guest_name,message,created_at").eq("is_visible",true).order("created_at",{ascending:false}).limit(30);if(result.error){showEmpty("Ucapan belum dapat dimuat. Silakan coba lagi nanti.");return}renderComments(result.data||[])}
 if(dbReady){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);status.textContent="Ucapan tersimpan dan tampil di buku tamu.";submit.disabled=false;loadComments()}else{submit.disabled=true;status.textContent="Buku tamu akan aktif setelah koneksi Supabase siap."}
 document.getElementById("commentForm").addEventListener("submit",async function(event){event.preventDefault();if(!dbReady){status.textContent="Buku tamu belum aktif.";return}const form=event.currentTarget;if(form.elements.website.value)return;const guest=document.getElementById("commentName").value.trim(),message=document.getElementById("commentMessage").value.trim();if(!guest||!message)return;submit.disabled=true;status.textContent="Mengirim ucapan…";const result=await db.from(TABLE_NAME).insert({guest_name:guest,message:message});if(result.error){status.textContent="Ucapan belum berhasil dikirim. Silakan coba lagi.";submit.disabled=false;return}form.reset();status.textContent="Terima kasih, ucapan Anda sudah tersimpan.";await loadComments();submit.disabled=false});
+
+const weddingMusic=document.getElementById("weddingMusic");
+let musicStarted=false,musicStarting=false;
+function startWeddingMusic(){if(musicStarted||musicStarting)return;musicStarting=true;weddingMusic.play().then(function(){musicStarted=true;musicStarting=false;if(document.hidden)weddingMusic.pause()}).catch(function(){musicStarting=false})}
+function stopWeddingMusic(){weddingMusic.pause();musicStarted=false;musicStarting=false}
+document.addEventListener("pointerdown",startWeddingMusic,{passive:true});
+document.addEventListener("touchstart",startWeddingMusic,{passive:true});
+document.getElementById("openInvitation").addEventListener("click",startWeddingMusic);
+document.addEventListener("visibilitychange",function(){if(document.hidden)stopWeddingMusic()});
+window.addEventListener("pagehide",stopWeddingMusic);
 </script>
 </body>
 </html>
