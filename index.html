@@ -35,6 +35,67 @@ footer{padding:37px 20px 42px;background:#375f64;color:white;text-align:center}f
 @keyframes titleReveal{0%{opacity:0;filter:blur(12px);transform:perspective(700px) translateY(24px) rotateX(18deg)}100%{opacity:1;filter:blur(0);transform:perspective(700px) translateY(0) rotateX(0)}}
 .scroll-reveal{opacity:0;transform:perspective(1000px) translateY(38px) rotateX(5deg);transform-origin:center bottom;transition:opacity .85s ease,transform .9s cubic-bezier(.2,.75,.25,1)}.scroll-reveal.is-visible{opacity:1;transform:perspective(1000px) translateY(0) rotateX(0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.scroll-reveal{opacity:1;transform:none}}
+
+/* === Tema adat Jawa: krem, emas, ukiran dan panel satu-menu === */
+:root{--teal:#8b5a18;--teal-dark:#60370b;--teal-pale:#f2dfae;--cream:#f7e8bd;--paper:#fff4d5;--ink:#63451e;--muted:#8d744c;--sage:#c69a45;--gold:#b98522;--line:#d8b45f}
+body{background:#e8d7aa;color:#68491e}
+.site-shell{background:#f8e9c2;box-shadow:0 0 42px #5b3b1730}
+.section{position:relative;min-height:calc(100svh - 66px);padding:82px 0 100px;background-color:#f8e9c2;background-image:radial-gradient(ellipse at 50% 42%,#fff8df 0%,#f8e9c2 72%);overflow:hidden}
+.section:before,.section:after{content:"❧ ✥ ❧";position:absolute;z-index:0;color:#b78327;font:2rem Georgia,serif;letter-spacing:-.12em;opacity:.85;pointer-events:none}
+.section:before{top:13px;left:10px;transform:rotate(-8deg)}
+.section:after{bottom:76px;right:10px;transform:rotate(172deg)}
+.section>.wrap{position:relative;z-index:1}
+.cover{min-height:100svh;align-items:center;padding:44px 18px;background-color:#f8e9c2;background-image:radial-gradient(ellipse at 50% 45%,#fff8df 0%,#f3dfac 78%);animation:none}
+.cover:before{inset:12px;border:2px solid #c18c2d;border-radius:3px}
+.cover:after{inset:19px;border:1px solid #d6b66c}
+.cover-inner{max-width:390px;border:0;outline:0;border-radius:0;background:transparent;box-shadow:none;padding:36px 18px 26px;animation:rise3d 1s ease both}
+.monogram{width:0;height:0;border:0;margin:0 auto 25px;position:relative;color:transparent;font-size:0}
+.monogram:before{content:"";position:absolute;width:106px;height:135px;left:50%;top:-6px;transform:translateX(-50%);background:linear-gradient(135deg,#e3bd5e,#a76b12);clip-path:polygon(50% 0,88% 18%,82% 80%,50% 100%,18% 80%,12% 18%);opacity:.95}
+.monogram:after{content:"❀";position:absolute;left:50%;top:29px;transform:translateX(-50%);font:3rem Georgia;color:#fff2c9}
+.cover h1{font:400 clamp(2.8rem,12vw,4.1rem)/.95 "Great Vibes",cursive;color:#96651a;margin:22px 0 12px}
+.cover h1 span{color:#bc8c37}
+.cover .eyebrow,.cover-prelude,.cover-date,.recipient{color:#866125}
+.recipient{border-color:#c39a4b}
+.recipient-name{color:#7a4e12}
+.pill{background:#b58223;color:#fff7df;border-radius:22px;box-shadow:0 4px 0 #80510e;font-size:.7rem}
+.pill:hover{background:#8f5c12}
+.nav{background:#743706;color:#fff3d0;border-top:2px solid #d5a642;box-shadow:0 -5px 18px #51300b38}
+.nav-inner{justify-content:space-around;gap:4px;min-height:64px;padding:6px 5px}
+.nav a{flex:1 1 0;min-width:0;font-size:.53rem;letter-spacing:.02em;text-transform:none;padding:5px 1px;color:#ffedc4;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav a:before{display:block;font:1.05rem/1 Georgia,serif;color:#e6c16c}
+.nav a:nth-child(1):before{content:"⌂"}.nav a:nth-child(2):before{content:"❀"}.nav a:nth-child(3):before{content:"♧"}.nav a:nth-child(4):before{content:"♡"}.nav a:nth-child(5):before{content:"⌖"}.nav a:nth-child(6):before{content:"♢"}.nav a:nth-child(7):before{content:"✉"}
+.nav a:hover,.nav a:focus,.nav a.active{color:#fff;background:#d99b08;border-radius:8px}
+.nav a.active:before{color:#fff}
+.invitation-page{padding-bottom:70px}
+.intro,.schedule,.story,.location{background-color:#f8e9c2;background-image:radial-gradient(ellipse at 50% 42%,#fff8df 0%,#f8e9c2 75%)}
+.teal-panel,.gift,.guestbook{background-color:#f8e9c2;background-image:radial-gradient(ellipse at 50% 42%,#fff8df 0%,#f8e9c2 75%);color:#68491e}
+.teal-panel:before,.teal-panel:after{color:#b7832730}
+.teal-panel .eyebrow,.gift .eyebrow,.guestbook .eyebrow{color:#96651a}
+.teal-panel .section-title,.gift .section-title,.guestbook .section-title{color:#805313}
+.teal-panel .lede,.gift .gift-intro,.guestbook .lede{color:#8d744c}
+.countdown div{border:1px solid #c79b4a;background:#fff5d9}
+.countdown b,.countdown span{color:#805313}
+.ornament:before,.ornament:after{background:#c39a4b}
+.couple-card,.event-card,.story-card,.location-card,.gift-card{background:#fff5d9;border:1px solid #c59a4a;outline:1px solid #dfc27d;box-shadow:0 8px 22px #6e4b1720}
+.couple-card h3,.event-card h3,.location-card h3,.gift-card h3{color:#805313}
+.parents,.event-card p,.location-card p{color:#8d744c}
+.event-time{border-color:#c59a4a;background:#f5e5bb;color:#805313}
+.verse{background:#8a5a1b;border-color:#e4c77d}
+.location{background-color:#f8e9c2}
+.gift-card{border-radius:4px}
+.guestbook{background:#f8e9c2;color:#68491e}
+.comment-form{background:#fff4d5;border:1px solid #c59a4a}
+.field label{color:#875817}
+.field input,.field textarea{border:1px solid #d2b16a;background:#fffaf0}
+.submit-button{background:#b58223;color:#fff7df}
+.comment{background:#fff4d5;border-left:3px solid #b58223}
+.comment strong{color:#805313}.comment p{color:#68491e}.comment small,.empty-comments{color:#8d744c}
+.copy-button{border-color:#b58223;color:#805313}
+footer{background:#743706;color:#fff3d0;padding-bottom:100px}
+footer p{color:#f0dfb8}footer .thanks,footer .couple-sign{color:#f2d18a}
+#invitationPage main>.section[hidden],#invitationPage footer[hidden]{display:none!important}
+@media(max-width:380px){.nav a{font-size:.48rem}.section{padding-top:72px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -127,43 +188,38 @@ document.querySelectorAll(".section .wrap,.couple-card,.event-card,.story-card,.
 if("IntersectionObserver" in window){const revealObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}})},{threshold:.14});document.querySelectorAll(".scroll-reveal").forEach(function(element){revealObserver.observe(element)})}else{document.querySelectorAll(".scroll-reveal").forEach(function(element){element.classList.add("is-visible")})}
 const weddingMusic=document.getElementById("weddingMusic");
 
-/* Navigasi mode satu bagian: hanya konten menu aktif yang ditampilkan. */
+/* Tiap menu menjadi satu tampilan mandiri; isi panjang tetap dapat di-scroll. */
 const invitationViews={
-  pembuka:["#undangan"],
-  mempelai:["#undangan"],
-  acara:["#acara",".schedule"],
-  kisah:["#kisah"],
-  lokasi:["#lokasi"],
-  hadiah:["#hadiah"],
-  "buku-tamu":["#buku-tamu"]
+ pembuka:["undangan"],
+ mempelai:["undangan"],
+ acara:["acara","schedule"],
+ kisah:["kisah"],
+ lokasi:["lokasi"],
+ hadiah:["hadiah"],
+ "buku-tamu":["buku-tamu"]
 };
 function showInvitationView(view){
-  const visibleSelectors=invitationViews[view]||invitationViews.pembuka;
-  document.querySelectorAll("#invitationPage main > .section").forEach(function(section){
-    section.hidden=!visibleSelectors.includes("#"+section.id) && !(section.classList.contains("schedule")&&visibleSelectors.includes(".schedule"));
-  });
-  const intro=document.getElementById("undangan");
-  const introChildren=intro.querySelector(".wrap").children;
-  if(view==="mempelai"){
-    Array.from(introChildren).forEach(function(child){child.hidden=!child.classList.contains("couple-card")});
-    intro.querySelector(".couple-card").hidden=false;
-  }else{
-    Array.from(introChildren).forEach(function(child){child.hidden=child.classList.contains("couple-card")});
-  }
-  document.querySelector("#invitationPage footer").hidden=true;
-  document.querySelectorAll(".nav a").forEach(function(link){
-    const active=link.getAttribute("href")===(view==="buku-tamu"?"#buku-tamu":"#"+view);
-    link.classList.toggle("active",active);
-    if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
-  });
-  window.scrollTo({top:0,behavior:"instant"});
+ const selected=invitationViews[view]||invitationViews.pembuka;
+ document.querySelectorAll("#invitationPage main>.section").forEach(function(section){
+  section.hidden=!selected.includes(section.id|| (section.classList.contains("schedule")?"schedule":""));
+ });
+ const intro=document.getElementById("undangan");
+ const children=Array.from(intro.querySelector(".wrap").children);
+ children.forEach(function(child){
+  if(view==="mempelai") child.hidden=!child.classList.contains("couple-card");
+  else child.hidden=child.classList.contains("couple-card");
+ });
+ document.querySelector("#invitationPage footer").hidden=true;
+ document.querySelectorAll(".nav a").forEach(function(link){
+  const active=link.getAttribute("href").slice(1)===view;
+  link.classList.toggle("active",active);
+  if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+ });
+ window.scrollTo({top:0,behavior:"instant"});
 }
 document.querySelector(".nav").addEventListener("click",function(event){
-  const link=event.target.closest("a");
-  if(!link)return;
-  event.preventDefault();
-  const view=link.getAttribute("href").slice(1);
-  showInvitationView(view);
+ const link=event.target.closest("a");if(!link)return;
+ event.preventDefault();showInvitationView(link.getAttribute("href").slice(1));
 });
 let musicStarted=false,musicStarting=false;
 function startWeddingMusic(){if(musicStarted||musicStarting)return;musicStarting=true;weddingMusic.play().then(function(){musicStarted=true;musicStarting=false;if(document.hidden)weddingMusic.pause()}).catch(function(){musicStarting=false})}
