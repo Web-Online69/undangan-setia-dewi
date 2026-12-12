@@ -52,8 +52,8 @@ footer{padding:37px 20px 42px;background:#375f64;color:white;text-align:center}f
 </div>
 <div class="petal-field" aria-hidden="true"><span class="petal petal-1">✿</span><span class="petal petal-2">✧</span><span class="petal petal-3">✿</span><span class="petal petal-4">✧</span><span class="petal petal-5">✿</span><span class="petal petal-6">✧</span></div>
 </header>
+<div class="invitation-page" id="invitationPage" hidden>
 <audio id="weddingMusic" preload="auto" loop hidden aria-hidden="true"><source src="assets/anugerah-terindah-saxophone.m4a" type="audio/mp4"></audio>
-<nav class="nav" aria-label="Navigasi undangan"><div class="nav-inner"><a href="#undangan">Undangan</a><a href="#acara">Acara</a><a href="#kisah">Kisah</a><a href="#lokasi">Lokasi</a><a href="#hadiah">Hadiah</a><a href="#buku-tamu">Buku Tamu</a></div></nav>
 <main>
 <section class="section intro" id="undangan"><div class="wrap center">
 <div class="bismillah serif">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
@@ -102,6 +102,7 @@ footer{padding:37px 20px 42px;background:#375f64;color:white;text-align:center}f
 </main>
 <footer><div class="thanks">Terima kasih</div><p>Atas doa dan kehadiran yang diberikan.</p><p class="couple-sign">Setia Gunarif &amp; Dewi Rusnaningsih</p></footer>
 </div>
+</div>
 <script>
 const EVENT_DATE="2027-03-17T00:00:00+07:00";
 const recipientParam=new URLSearchParams(window.location.search).get("to");
@@ -127,9 +128,7 @@ const weddingMusic=document.getElementById("weddingMusic");
 let musicStarted=false,musicStarting=false;
 function startWeddingMusic(){if(musicStarted||musicStarting)return;musicStarting=true;weddingMusic.play().then(function(){musicStarted=true;musicStarting=false;if(document.hidden)weddingMusic.pause()}).catch(function(){musicStarting=false})}
 function stopWeddingMusic(){weddingMusic.pause();musicStarted=false;musicStarting=false}
-document.addEventListener("pointerdown",startWeddingMusic,{passive:true});
-document.addEventListener("touchstart",startWeddingMusic,{passive:true});
-document.getElementById("openInvitation").addEventListener("click",startWeddingMusic);
+document.getElementById("openInvitation").addEventListener("click",function(event){event.preventDefault();document.getElementById("home").hidden=true;document.getElementById("invitationPage").hidden=false;startWeddingMusic();window.scrollTo({top:0,behavior:"instant"});});
 document.addEventListener("visibilitychange",function(){if(document.hidden)stopWeddingMusic()});
 window.addEventListener("pagehide",stopWeddingMusic);
 </script>
