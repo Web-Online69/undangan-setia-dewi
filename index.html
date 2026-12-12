@@ -105,7 +105,7 @@ footer{padding:37px 20px 42px;background:#375f64;color:white;text-align:center}f
 <script>
 const EVENT_DATE="2027-03-17T00:00:00+07:00";
 const recipientParam=new URLSearchParams(window.location.search).get("to");
-const recipientName=(recipientParam||"").replace(/[\\u0000-\\u001f\\u007f]/g,"").trim();
+const recipientName=(recipientParam||"").trim();
 document.getElementById("recipientName").textContent=recipientName||"Bapak/Ibu/Saudara/i";
 const SUPABASE_URL="";
 const SUPABASE_PUBLISHABLE_KEY="";
