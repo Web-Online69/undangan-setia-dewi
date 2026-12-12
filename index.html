@@ -171,6 +171,12 @@ body{background:#e9d9ad}
 .floating-tools button{background:#b58a2d;border-color:#fff0c7;color:#fff8df}
 @media(max-width:390px){.cover:before{background-size:112px 112px,112px 112px,112px 112px,112px 112px}.section:before,.section:after{width:105px;height:105px}.monogram{transform:scale(.9);margin-bottom:8px!important}.nav a{min-width:55px}}
 
+
+/* Ornamen ukir di empat sudut pada setiap halaman, bukan hanya dua sudut */
+.section:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23b68a2d' stroke-width='3'%3E%3Cpath d='M4 176C5 91 35 16 108 5c31-5 55 9 68 33M5 143C28 126 34 91 36 60 38 28 62 13 88 14M12 169c38-8 58-30 61-66 2-25 18-43 43-48M35 174c6-26 23-42 49-47M104 7c-15 14-14 31 0 43 16-11 17-29 0-43ZM145 27c-20 4-28 19-20 35 20-1 29-15 20-35ZM43 69c-20-1-31 12-25 29 20 5 33-8 25-29Z'/%3E%3Cpath d='M5 119c26-8 39-26 41-53M22 153c28-7 42-23 47-48M77 17c-5 15 1 27 15 34M129 54c-13 8-17 20-12 34'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23b68a2d' stroke-width='3'%3E%3Cpath d='M4 176C5 91 35 16 108 5c31-5 55 9 68 33M5 143C28 126 34 91 36 60 38 28 62 13 88 14M12 169c38-8 58-30 61-66 2-25 18-43 43-48M35 174c6-26 23-42 49-47M104 7c-15 14-14 31 0 43 16-11 17-29 0-43ZM145 27c-20 4-28 19-20 35 20-1 29-15 20-35ZM43 69c-20-1-31 12-25 29 20 5 33-8 25-29Z'/%3E%3Cpath d='M5 119c26-8 39-26 41-53M22 153c28-7 42-23 47-48M77 17c-5 15 1 27 15 34M129 54c-13 8-17 20-12 34'/%3E%3C/g%3E%3C/svg%3E");background-position:left top,right top;background-size:132px 132px,132px 132px}
+.section:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23b68a2d' stroke-width='3'%3E%3Cpath d='M4 176C5 91 35 16 108 5c31-5 55 9 68 33M5 143C28 126 34 91 36 60 38 28 62 13 88 14M12 169c38-8 58-30 61-66 2-25 18-43 43-48M35 174c6-26 23-42 49-47M104 7c-15 14-14 31 0 43 16-11 17-29 0-43ZM145 27c-20 4-28 19-20 35 20-1 29-15 20-35ZM43 69c-20-1-31 12-25 29 20 5 33-8 25-29Z'/%3E%3Cpath d='M5 119c26-8 39-26 41-53M22 153c28-7 42-23 47-48M77 17c-5 15 1 27 15 34M129 54c-13 8-17 20-12 34'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23b68a2d' stroke-width='3'%3E%3Cpath d='M4 176C5 91 35 16 108 5c31-5 55 9 68 33M5 143C28 126 34 91 36 60 38 28 62 13 88 14M12 169c38-8 58-30 61-66 2-25 18-43 43-48M35 174c6-26 23-42 49-47M104 7c-15 14-14 31 0 43 16-11 17-29 0-43ZM145 27c-20 4-28 19-20 35 20-1 29-15 20-35ZM43 69c-20-1-31 12-25 29 20 5 33-8 25-29Z'/%3E%3Cpath d='M5 119c26-8 39-26 41-53M22 153c28-7 42-23 47-48M77 17c-5 15 1 27 15 34M129 54c-13 8-17 20-12 34'/%3E%3C/g%3E%3C/svg%3E");background-position:left bottom,right bottom;background-size:132px 132px,132px 132px;transform:none}
+@media(max-width:390px){.section:before,.section:after{background-size:108px 108px,108px 108px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -284,8 +290,9 @@ function showInvitationView(view){
  const couple=document.querySelector(".couple-card");
  const parts=Array.from(couple.children);
  parts.forEach(function(el){
-  if(view==="bride")el.hidden=el.textContent.trim()==="Mempelai pria"||el.textContent.trim()==="Setia Gunarif"||el.classList.contains("amp");
-  else if(view==="groom")el.hidden=el.textContent.trim()==="Mempelai wanita"||el.textContent.trim()==="Dewi Rusnaningsih"||el.classList.contains("parents")&&el.previousElementSibling?.textContent.trim()==="Dewi Rusnaningsih";
+  const previous=el.previousElementSibling?.textContent.trim();
+  if(view==="bride")el.hidden=el.textContent.trim()==="Mempelai pria"||el.textContent.trim()==="Setia Gunarif"||el.classList.contains("amp")||(el.classList.contains("parents")&&previous==="Setia Gunarif");
+  else if(view==="groom")el.hidden=el.textContent.trim()==="Mempelai wanita"||el.textContent.trim()==="Dewi Rusnaningsih"||(el.classList.contains("parents")&&previous==="Dewi Rusnaningsih");
   else el.hidden=false;
  });
  const story=document.getElementById("kisah");
