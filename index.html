@@ -128,6 +128,17 @@ footer .couple-sign{font:500 1.6rem "Cormorant Garamond",serif;color:#f3e4c1}
 #invitationPage .section{scroll-margin-top:12px;scroll-margin-bottom:calc(92px + env(safe-area-inset-bottom))}
 @media(max-width:390px){.wrap{width:calc(100% - 38px)}.section{padding:78px 0 100px}.section:before{background-size:94px 94px}.cover:after{background-size:105px 105px}.countdown{gap:5px}.countdown div{min-width:57px}.nav a{font-size:.48rem}.portrait-placeholder{width:105px;height:130px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Navigasi bawah disederhanakan mengikuti komposisi referensi Jawa klasik. */
+.nav{background:rgba(55,31,23,.98);border-top:1px solid #c7a15b}
+.nav-inner{min-height:70px;max-width:560px;margin:auto;padding:7px 22px;gap:12px}
+.nav a{font-size:.62rem;letter-spacing:.06em;gap:3px;padding:5px 3px;color:#e9d8b8}
+.nav a:before{content:none!important}
+.nav-icon{display:grid;place-items:center;width:29px;height:27px;font:1.35rem/1 Georgia,serif;color:#d8b76f}
+.nav a:hover,.nav a:focus,.nav a.active{background:transparent;color:#f6d98e}
+.nav a.active .nav-icon{color:#f5d58a;text-shadow:0 0 10px rgba(226,190,111,.35)}
+.invitation-page{padding-bottom:82px}
+@media(max-width:380px){.nav-inner{padding-left:12px;padding-right:12px;gap:5px}.nav a{font-size:.58rem}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -147,7 +158,7 @@ footer .couple-sign{font:500 1.6rem "Cormorant Garamond",serif;color:#f3e4c1}
 </header>
 <div class="invitation-page" id="invitationPage" hidden>
 <audio id="weddingMusic" preload="auto" loop hidden aria-hidden="true"><source src="assets/anugerah-terindah-saxophone.m4a" type="audio/mp4"></audio>
-<nav class="nav" aria-label="Navigasi undangan"><div class="nav-inner"><a href="#opening">Opening</a><a href="#quotes">Quotes</a><a href="#salam">Salam</a><a href="#bride">Bride</a><a href="#groom">Groom</a><a href="#acara">Acara</a><a href="#lokasi">Maps</a></div></nav>
+<nav class="nav" aria-label="Navigasi undangan"><div class="nav-inner"><a href="#home" aria-label="Beranda"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></a><a href="#couple" aria-label="Mempelai"><span class="nav-icon" aria-hidden="true">♡</span><span>Mempelai</span></a><a href="#event" aria-label="Acara"><span class="nav-icon" aria-hidden="true">▦</span><span>Acara</span></a><a href="#maps" aria-label="Lokasi"><span class="nav-icon" aria-hidden="true">⌖</span><span>Lokasi</span></a></div></nav>
 <div class="floating-tools" aria-label="Kontrol tampilan"><button type="button" id="musicToggle" aria-label="Matikan musik" title="Musik">♫</button><button type="button" id="topToggle" aria-label="Kembali ke atas" title="Ke atas">↑</button></div>
 <main>
 <section class="section intro" id="undangan"><div class="wrap center">
@@ -254,7 +265,7 @@ document.getElementById("topToggle").addEventListener("click",function(){window.
 let musicStarted=false,musicStarting=false;
 function startWeddingMusic(){if(musicStarted||musicStarting)return;musicStarting=true;weddingMusic.play().then(function(){musicStarted=true;musicStarting=false;if(document.hidden)weddingMusic.pause()}).catch(function(){musicStarting=false})}
 function stopWeddingMusic(){weddingMusic.pause();musicStarted=false;musicStarting=false}
-document.getElementById("openInvitation").addEventListener("click",function(event){event.preventDefault();document.getElementById("home").hidden=true;document.getElementById("invitationPage").hidden=false;showInvitationView("opening");startWeddingMusic();});
+document.getElementById("openInvitation").addEventListener("click",function(event){event.preventDefault();document.getElementById("home").hidden=true;document.getElementById("invitationPage").hidden=false;showInvitationView("home");startWeddingMusic();});
 document.addEventListener("visibilitychange",function(){if(document.hidden)stopWeddingMusic()});
 window.addEventListener("pagehide",stopWeddingMusic);
 </script>
