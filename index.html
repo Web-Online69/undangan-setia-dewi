@@ -232,6 +232,37 @@ footer .thanks{color:#e8c982}
 @media(max-height:720px){.cover{padding-top:24px;padding-bottom:25px}.gunungan{max-height:132px;width:104px}.cover h1{font-size:2.8rem;margin:12px 0}.cover-prelude{margin-top:7px}.cover .recipient{margin:9px auto 12px}.cover-footer{margin-top:12px}}
 @media(max-width:360px){.cover-corner{width:88px;height:88px}.cover-batik{width:20px}.cover-inner{padding-left:4px;padding-right:4px}.cover h1{font-size:2.65rem}}
 
+
+/* MOTION LAYER */
+.cover{background-size:200% 200%;animation:coverGlow 18s ease-in-out infinite alternate}
+.cover-frame{animation:frameBreath 7s ease-in-out infinite;transform-origin:center}
+.cover-corner{animation:cornerShimmer 8s ease-in-out infinite}
+.cover-corner-tr,.cover-corner-bl{animation-delay:1.8s}
+.cover-batik{animation:batikDrift 16s ease-in-out infinite alternate}
+.cover-batik-right{animation-delay:-8s}
+.cover-kawung{animation:ornamentPulse 4.5s ease-in-out infinite}
+.gunungan{animation:gununganFloat 6s ease-in-out infinite;transform-origin:50% 90%}
+.cover h1{animation:titleRise 1.4s cubic-bezier(.2,.75,.25,1) both}
+.cover-prelude,.cover-date,.cover-cultural,.cover .recipient,.cover .pill,.cover-footer{animation:fadeLift 1.2s ease both}
+.cover-date{animation-delay:.18s}.cover-cultural{animation-delay:.28s}.cover .recipient{animation-delay:.4s}.cover .pill{animation-delay:.56s}.cover-footer{animation-delay:.7s}
+.cover .pill{position:relative;overflow:hidden}
+.cover .pill:after{content:"";position:absolute;top:-40%;left:-55%;width:35%;height:180%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,230,.65),transparent);animation:goldSweep 5s ease-in-out infinite}
+.motion-atmosphere{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.motion-petal{position:absolute;top:-8%;left:var(--x);width:8px;height:13px;border-radius:80% 15% 80% 15%;background:linear-gradient(145deg,#fff8df,#d9b66c);opacity:0;filter:drop-shadow(0 1px 2px rgba(71,39,14,.25));animation:petalFall var(--duration) linear var(--delay) infinite}
+.motion-petal:nth-child(2n){width:6px;height:10px;background:linear-gradient(145deg,#fffdf0,#f1dfb3)}
+.motion-petal:nth-child(3n){width:5px;height:8px}
+@keyframes coverGlow{0%{background-position:0% 35%}100%{background-position:100% 65%}}
+@keyframes frameBreath{0%,100%{opacity:.8;filter:drop-shadow(0 0 0 rgba(191,145,62,0))}50%{opacity:1;filter:drop-shadow(0 0 8px rgba(191,145,62,.24))}}
+@keyframes cornerShimmer{0%,100%{filter:brightness(.95)}50%{filter:brightness(1.22) drop-shadow(0 0 5px rgba(201,157,75,.28))}}
+@keyframes batikDrift{from{transform:translateY(-5px)}to{transform:translateY(9px)}}
+@keyframes ornamentPulse{0%,100%{opacity:.75;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes gununganFloat{0%,100%{transform:translateY(0) rotate(-1deg);filter:drop-shadow(0 5px 4px rgba(103,68,23,.15))}50%{transform:translateY(-8px) rotate(1deg);filter:drop-shadow(0 12px 8px rgba(103,68,23,.22))}}
+@keyframes titleRise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLift{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes goldSweep{0%,65%{left:-55%}100%{left:130%}}
+@keyframes petalFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}10%{opacity:.85}85%{opacity:.65}100%{transform:translate3d(var(--drift),110vh,0) rotate(520deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cover,.cover-frame,.cover-corner,.cover-batik,.cover-kawung,.gunungan,.cover h1,.cover-prelude,.cover-date,.cover-cultural,.cover .recipient,.cover .pill,.cover-footer,.motion-petal{animation:none!important;transition:none!important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -241,6 +272,7 @@ footer .thanks{color:#e8c982}
 <div class="cover-frame" aria-hidden="true"></div>
 <div class="cover-corner cover-corner-tl" aria-hidden="true">❧</div><div class="cover-corner cover-corner-tr" aria-hidden="true">❧</div><div class="cover-corner cover-corner-bl" aria-hidden="true">❧</div><div class="cover-corner cover-corner-br" aria-hidden="true">❧</div>
 <div class="cover-batik cover-batik-left" aria-hidden="true"></div><div class="cover-batik cover-batik-right" aria-hidden="true"></div>
+<div class="motion-atmosphere" aria-hidden="true"><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i><i class="motion-petal"></i></div>
 <div class="cover-inner">
 <div class="cover-kawung" aria-hidden="true">✥</div>
 <svg class="gunungan" viewBox="0 0 180 220" role="img" aria-label="Gunungan wayang dengan motif ukiran Jawa"><defs><linearGradient id="goldLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2dda0"/><stop offset=".45" stop-color="#c0913d"/><stop offset="1" stop-color="#80521b"/></linearGradient></defs><path d="M90 7C79 29 59 43 39 61c12 2 20 10 22 21-19 7-31 21-34 42 16-7 29-6 40 3-22 20-30 43-23 66 16-13 31-15 46-7 15-8 30-6 46 7 7-23-1-46-23-66 11-9 24-10 40-3-3-21-15-35-34-42 2-11 10-19 22-21C121 43 101 29 90 7Z" fill="url(#goldLeaf)" stroke="#76501f" stroke-width="2"/><path d="M90 22C77 47 61 59 50 75c17 1 27 12 27 27-18 11-26 26-25 45 14-10 26-10 38 2 12-12 24-12 38-2 1-19-7-34-25-45 0-15 10-26 27-27-11-16-27-28-40-53Z" fill="none" stroke="#fff0c4" stroke-width="2"/><path d="M90 34v132M68 83c14 5 22 16 22 31 0-15 8-26 22-31M58 137c14-8 25-6 32 5 7-11 18-13 32-5M45 181c16-11 31-11 45 0 14-11 29-11 45 0M90 166v27" fill="none" stroke="#fff0c4" stroke-width="1.7"/><path d="M38 194c16 10 33 15 52 15s36-5 52-15M57 209h66" fill="none" stroke="#80521b" stroke-width="2.4" stroke-linecap="round"/><circle cx="90" cy="119" r="7" fill="#fff0c4" stroke="#80521b" stroke-width="1.5"/></svg>
