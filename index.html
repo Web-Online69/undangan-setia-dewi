@@ -234,10 +234,7 @@ const weddingMusic=document.getElementById("weddingMusic");
 
 /* Semua bagian undangan tetap berada dalam satu halaman panjang.
    Navigasi hanya menggulir ke bagian tujuan, tidak menyembunyikan konten. */
-const invitationTargets={
- opening:"#undangan",quotes:".verse",salam:"#undangan",
- bride:"#mempelai",groom:"#mempelai",acara:".schedule",lokasi:"#lokasi"
-};
+const invitationTargets={home:"#undangan",couple:"#mempelai",event:"#acara",maps:"#lokasi"};
 function showInvitationView(view,behavior){
  const selector=invitationTargets[view]||"#undangan";
  const target=document.querySelector(selector);
