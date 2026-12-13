@@ -278,49 +278,27 @@ document.querySelectorAll(".section .wrap,.couple-card,.event-card,.story-card,.
 if("IntersectionObserver" in window){const revealObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}})},{threshold:.14});document.querySelectorAll(".scroll-reveal").forEach(function(element){revealObserver.observe(element)})}else{document.querySelectorAll(".scroll-reveal").forEach(function(element){element.classList.add("is-visible")})}
 const weddingMusic=document.getElementById("weddingMusic");
 
-/* Menu satu-tampilan sesuai urutan referensi; konten panjang tetap bisa di-scroll. */
-const invitationViews={
-  opening:["undangan"],quotes:["kisah"],salam:["undangan"],bride:["undangan"],groom:["undangan"],
-  acara:["acara","schedule"],lokasi:["lokasi"]
+/* Semua bagian undangan tetap berada dalam satu halaman panjang.
+   Navigasi hanya menggulir ke bagian tujuan, tidak menyembunyikan konten. */
+const invitationTargets={
+ opening:"undangan",quotes:"kisah",salam:"undangan",
+ bride:"mempelai",groom:"mempelai",acara:"acara",lokasi:"lokasi"
 };
-function showInvitationView(view){
- const selected=invitationViews[view]||invitationViews.salam;
- document.querySelectorAll("#invitationPage main>.section").forEach(function(section){
-  const key=section.id||(section.classList.contains("schedule")?"schedule":"");
-  section.hidden=!selected.includes(key);
- });
- const intro=document.getElementById("undangan");
- const introChildren=Array.from(intro.querySelector(".wrap").children);
- introChildren.forEach(function(el){
-  if(view==="bride"||view==="groom")el.hidden=!el.classList.contains("couple-card");
-  else el.hidden=el.classList.contains("couple-card");
- });
- const couple=document.querySelector(".couple-card");
- const parts=Array.from(couple.children);
- parts.forEach(function(el){
-  const previous=el.previousElementSibling?.textContent.trim();
-  if(view==="bride")el.hidden=el.textContent.trim()==="Mempelai pria"||el.textContent.trim()==="Setia Gunarif"||el.classList.contains("amp")||(el.classList.contains("parents")&&previous==="Setia Gunarif");
-  else if(view==="groom")el.hidden=el.textContent.trim()==="Mempelai wanita"||el.textContent.trim()==="Dewi Rusnaningsih"||(el.classList.contains("parents")&&previous==="Dewi Rusnaningsih");
-  else el.hidden=false;
- });
- const story=document.getElementById("kisah");
- const storyChildren=Array.from(story.querySelector(".wrap").children);
- storyChildren.forEach(function(el){
-  if(view==="quotes")el.hidden=!el.classList.contains("verse");
-  else el.hidden=el.classList.contains("gallery")||el.classList.contains("verse");
- });
- document.querySelector("#invitationPage footer").hidden=view!=="thanks";
+function showInvitationView(view,behavior){
+ const targetId=invitationTargets[view]||"undangan";
+ const target=document.getElementById(targetId);
  document.querySelectorAll(".nav a").forEach(function(link){
   const active=link.getAttribute("href").slice(1)===view;
   link.classList.toggle("active",active);
-  if(active){link.setAttribute("aria-current","page");link.scrollIntoView({block:"nearest",inline:"nearest"});}
+  if(active)link.setAttribute("aria-current","page");
   else link.removeAttribute("aria-current");
  });
- window.scrollTo({top:0,behavior:"instant"});
+ if(target)target.scrollIntoView({behavior:behavior||"smooth",block:"start"});
 }
 document.querySelector(".nav").addEventListener("click",function(event){
  const link=event.target.closest("a");if(!link)return;
- event.preventDefault();showInvitationView(link.getAttribute("href").slice(1));
+ event.preventDefault();
+ showInvitationView(link.getAttribute("href").slice(1),"smooth");
 });
 document.getElementById("musicToggle").addEventListener("click",function(){
  if(weddingMusic.paused){startWeddingMusic();this.textContent="♫";this.setAttribute("aria-label","Matikan musik");}
