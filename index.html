@@ -342,6 +342,18 @@ footer .thanks{color:#e8c982}
 </div>
 <script>
 const EVENT_DATE="2027-03-20T00:00:00+07:00";
+
+document.querySelectorAll(".motion-petal").forEach(function(petal,index){
+ const positions=[7,14,22,29,37,44,52,60,67,73,81,88,94,98];
+ const delays=[-7,-13,-3,-18,-10,-1,-15,-5,-20,-8,-12,-2,-17,-6];
+ const durations=[18,22,20,24,19,23,21,25,18,22,24,20,23,19];
+ const drifts=["18px","-24px","32px","-14px","26px","-30px","12px","-18px","22px","-26px","16px","-12px","28px","-20px"];
+ petal.style.setProperty("--x",positions[index]+"%");
+ petal.style.setProperty("--delay",delays[index]+"s");
+ petal.style.setProperty("--duration",durations[index]+"s");
+ petal.style.setProperty("--drift",drifts[index]);
+});
+
 const recipientParam=new URLSearchParams(window.location.search).get("to");
 const recipientName=(recipientParam||"").trim();
 document.getElementById("recipientName").textContent=recipientName||"Bapak/Ibu/Saudara/i";
