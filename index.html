@@ -179,12 +179,12 @@ body{background:#e9d9ad}
 
 
 /* Perbaikan scroll halaman kedua pada browser mobile */
-html,body{min-height:100%;height:auto;overflow-x:clip;overflow-y:auto;overscroll-behavior-y:auto;touch-action:pan-y}
+html,body{min-height:100%;height:auto;overflow-x:clip;overflow-y:auto;overscroll-behavior-y:auto;touch-action:pan-y;scroll-padding-top:10px;scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 body{position:relative}
 .site-shell{overflow:visible;min-height:100svh}
 #invitationPage{display:block;min-height:100svh;overflow:visible;touch-action:pan-y}
 #invitationPage main{display:block;overflow:visible;touch-action:pan-y}
-#invitationPage main>.section{height:auto;max-height:none;overflow:visible;touch-action:pan-y}
+#invitationPage main>.section{height:auto;max-height:none;overflow:visible;touch-action:pan-y;scroll-margin-top:10px;scroll-margin-bottom:calc(82px + env(safe-area-inset-bottom))}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -281,19 +281,22 @@ const weddingMusic=document.getElementById("weddingMusic");
 /* Semua bagian undangan tetap berada dalam satu halaman panjang.
    Navigasi hanya menggulir ke bagian tujuan, tidak menyembunyikan konten. */
 const invitationTargets={
- opening:"undangan",quotes:"kisah",salam:"undangan",
- bride:"mempelai",groom:"mempelai",acara:"acara",lokasi:"lokasi"
+ opening:"#undangan",quotes:".verse",salam:"#undangan",
+ bride:"#mempelai",groom:"#mempelai",acara:".schedule",lokasi:"#lokasi"
 };
 function showInvitationView(view,behavior){
- const targetId=invitationTargets[view]||"undangan";
- const target=document.getElementById(targetId);
+ const selector=invitationTargets[view]||"#undangan";
+ const target=document.querySelector(selector);
  document.querySelectorAll(".nav a").forEach(function(link){
   const active=link.getAttribute("href").slice(1)===view;
   link.classList.toggle("active",active);
   if(active)link.setAttribute("aria-current","page");
   else link.removeAttribute("aria-current");
  });
- if(target)target.scrollIntoView({behavior:behavior||"smooth",block:"start"});
+ if(target){
+  const top=window.scrollY+target.getBoundingClientRect().top-10;
+  window.scrollTo({top:Math.max(0,top),behavior:behavior||"smooth"});
+ }
 }
 document.querySelector(".nav").addEventListener("click",function(event){
  const link=event.target.closest("a");if(!link)return;
@@ -314,3 +317,6 @@ window.addEventListener("pagehide",stopWeddingMusic);
 </script>
 </body>
 </html>
+/* Ruang aman agar navigasi bawah tidak menutupi isi saat berpindah menu */
+#invitationPage main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+#invitationPage .section{scroll-margin-bottom:calc(88px + env(safe-area-inset-bottom))}
