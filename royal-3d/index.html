@@ -30,9 +30,28 @@
 @media(max-width:420px){.section{padding:72px 23px 83px}.cover{padding:44px 20px 42px}.corner{width:43%}.cover-inner{gap:4px}.cover-footer{font-size:12px}.cover h1{font-size:clamp(42px,13vw,58px)}.gunungan{height:clamp(120px,27dvh,230px)}.nav-item{flex-basis:62px}.floating-tools{right:8px}.floating-tools button{width:37px;height:37px}.gift-intro,.intro-copy,.lede{font-size:17px}.gift-card{padding:12px}.section-title{font-size:43px}}
 @media(max-height:700px){.section{padding-top:50px;padding-bottom:65px}.cover{padding:35px 20px}.gunungan{height:23dvh}.cover-inner{gap:3px}.recipient{margin:3px 0}.cover h1{font-size:48px}.cover-footer{font-size:12px}.cover-prelude{font-size:13px}.corner{width:35%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+/* Manual vertical reading, with the original bottom navigation as optional shortcuts. */
+html{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;scroll-behavior:smooth;scroll-padding-bottom:var(--navh)}
+body{height:auto;min-height:100%;overflow:visible;overflow-x:clip}
+.site-shell{height:auto;min-height:100svh;overflow:clip}
+.cover{min-height:100svh;height:auto;overflow:visible;position:relative;isolation:isolate}
+.cover-inner{position:relative;z-index:2}
+.invitation-page{position:relative;inset:auto;display:block;padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px))}
+.invitation-page main{position:relative;inset:auto;display:block;z-index:2}
+.section{position:relative;isolation:isolate;height:auto;min-height:min(88svh,820px);overflow:clip;overscroll-behavior:auto;scroll-margin-top:0;justify-content:center;padding:clamp(75px,12vh,120px) 26px clamp(75px,12vh,120px)}
+.section>.wrap{position:relative;z-index:2;animation:none}
+.section .frame,.cover .frame{z-index:1}
+.section+.section{border-top:1px solid #c6a66b}
+.nav{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:min(100%,680px);bottom:0;height:calc(var(--navh) + env(safe-area-inset-bottom,0px));padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
+.floating-tools{position:fixed;right:max(10px,calc((100vw - 680px)/2 + 10px));bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px) + 15px)}
+.slide-progress{position:fixed;bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px) + 6px)}
+@media(min-width:850px){.nav{width:min(100%,760px)}.floating-tools{right:max(10px,calc((100vw - 760px)/2 + 10px))}}
+@media(max-width:420px){.section{padding:72px 23px 84px}.floating-tools{right:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
-<body><div class="site-shell"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><header class="cover" id="home">
+<body><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div>
 <div class="cover-inner"><div class="eyebrow">Pawiwahan · Pernikahan</div><img class="gunungan" src="assets/gunungan-3d.webp" alt="Gunungan wayang emas tiga dimensi">
 
 <div class="eyebrow">The Wedding Of</div>
@@ -44,26 +63,26 @@
 <a class="pill" href="#undangan" id="openInvitation"><span aria-hidden="true">✧</span> Buka Undangan <span aria-hidden="true">✧</span></a>
 <div class="cover-footer">ᮞᮥᮊᮥᮔ᮪ ᮞᮥᮊᮥᮔ᮪ • Rahayu Sagung Dumadi</div>
 </div>
-</header><div id="invitationPage" class="invitation-page" hidden><audio id="weddingMusic" preload="auto" loop><source src="../assets/anugerah-terindah-saxophone.m4a" type="audio/mp4"></audio><main><section hidden class="section quotes" id="ayat"><div class="wrap"><img class="mini-kayon" src="assets/gunungan-3d.webp" alt=""><h2 class="section-title">Ar-Rum: 21</h2><p class="verse">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya.”<span>QS. Ar-Rum: 21</span></p></div></section><section hidden class="section intro" id="undangan"><div class="wrap center">
+</header><div id="invitationPage" class="invitation-page" hidden><audio id="weddingMusic" preload="auto" loop><source src="../assets/anugerah-terindah-saxophone.m4a" type="audio/mp4"></audio><main><section class="section quotes" id="ayat"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><img class="mini-kayon" src="assets/gunungan-3d.webp" alt=""><h2 class="section-title">Ar-Rum: 21</h2><p class="verse">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya.”<span>QS. Ar-Rum: 21</span></p></div></section><section class="section intro" id="undangan"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap center">
 <div class="bismillah serif">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
 <div class="eyebrow">Assalamu’alaikum Warahmatullahi Wabarakatuh</div>
 <h2 class="section-title">Dengan penuh rasa syukur</h2><div class="ornament">✿</div>
 <p class="intro-copy">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami. Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
 
-</div></section><section hidden class="section bride" id="wanita"><div class="wrap"><div class="person-card"><div class="portrait-placeholder" aria-label="Tempat foto mempelai wanita"><span>Foto menyusul</span></div><div class="eyebrow">Mempelai wanita</div><h3>Dewi Rusnaningsih</h3><p class="parents">Putri dari Bapa Rusdi<br>&amp; Ibu Neti Karneti</p></div></div></section><section hidden class="section groom" id="pria"><div class="wrap"><div class="person-card"><div class="portrait-placeholder" aria-label="Tempat foto mempelai pria"><span>Foto menyusul</span></div><div class="eyebrow">Mempelai pria</div><h3>Setia Gunarif</h3><p class="parents">Putra dari Bapak Neno Suyano<br>&amp; Ibu Nonoh</p></div></div></section><section hidden class="section schedule" id="acara"><div class="wrap">
+</div></section><section class="section bride" id="wanita"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="person-card"><div class="portrait-placeholder" aria-label="Tempat foto mempelai wanita"><span>Foto menyusul</span></div><div class="eyebrow">Mempelai wanita</div><h3>Dewi Rusnaningsih</h3><p class="parents">Putri dari Bapa Rusdi<br>&amp; Ibu Neti Karneti</p></div></div></section><section class="section groom" id="pria"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="person-card"><div class="portrait-placeholder" aria-label="Tempat foto mempelai pria"><span>Foto menyusul</span></div><div class="eyebrow">Mempelai pria</div><h3>Setia Gunarif</h3><p class="parents">Putra dari Bapak Neno Suyano<br>&amp; Ibu Nonoh</p></div></div></section><section class="section schedule" id="acara"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap">
 <div class="eyebrow">Rangkaian acara</div><h2 class="section-title">Akad &amp; Resepsi</h2>
 <div class="timeline">
 <article class="event-card"><div class="event-time">08.00</div><div><h3>Akad Nikah</h3><p>Sabtu, 20 Maret 2027 · WIB</p></div></article>
 <article class="event-card"><div class="event-time">10.00</div><div><h3>Acara Wedding</h3><p>Sabtu, 20 Maret 2027 · 10.00 WIB sampai selesai</p></div></article>
-</div><div class="countdown" id="countdown" aria-label="Hitung mundur"></div><button class="pill" id="calendarButton">Simpan Kalender</button></div></section><section hidden class="section location" id="lokasi"><div class="wrap center">
+</div><div class="countdown" id="countdown" aria-label="Hitung mundur"></div><button class="pill" id="calendarButton">Simpan Kalender</button></div></section><section class="section location" id="lokasi"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap center">
 <div class="eyebrow">Kami menantikan kehadiran Anda</div><h2 class="section-title">Lokasi Acara</h2>
 <div class="location-card"><div class="map-icon">⌖</div><div class="eyebrow">Petunjuk lokasi</div><h3>Auditorium Linggarjati</h3><p>4F9G+972, Linggarjati, Kec. Cilimus, Kabupaten Kuningan, Jawa Barat 45556</p><a class="pill" href="https://maps.app.goo.gl/PNEmtMKPnvRFgjTJ9" target="_blank" rel="noopener">Buka Google Maps</a></div>
-</div></section><section hidden class="section story" id="kisah"><div class="wrap center">
+</div></section><section class="section story" id="kisah"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap center">
 <div class="eyebrow">Perjalanan kami</div><h2 class="section-title">Satu kisah, satu tujuan</h2>
 <div class="story-card">Setiap pertemuan memiliki ceritanya sendiri. Dengan rasa syukur, kami melangkah bersama menuju hari istimewa. Semoga awal perjalanan ini dipenuhi kasih, ketenteraman, dan keberkahan.</div>
 <div class="gallery"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=700&q=85" alt="Rangkaian bunga pernikahan"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85" alt="Suasana hari pernikahan"></div>
 
-</div></section><section hidden class="section guestbook" id="buku-tamu"><div class="wrap">
+</div></section><section class="section guestbook" id="buku-tamu"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap">
 <div class="center"><div class="eyebrow">Ucapan &amp; doa</div><h2 class="section-title">Buku Tamu</h2><p class="lede">Tinggalkan ucapan dan doa terbaik untuk kami.</p></div>
 <div class="guest-layout"><form class="comment-form" id="commentForm">
 <div class="field"><label for="commentName">Nama</label><input id="commentName" name="name" maxlength="80" required placeholder="Nama Anda"></div>
@@ -71,13 +90,13 @@
 <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <button class="submit-button" id="submitComment" type="submit">Kirim Ucapan</button><div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 </form><div><div class="eyebrow" style="color:#ead9b3;margin-bottom:11px">Ucapan keluarga &amp; sahabat</div><div class="comments" id="comments"><p class="empty-comments">Ucapan akan tampil di sini setelah buku tamu tersambung.</p></div></div></div>
-</div></section><section hidden class="section gift" id="hadiah"><div class="wrap center">
+</div></section><section class="section gift" id="hadiah"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap center">
 <div class="eyebrow">Tanda kasih</div><h2 class="section-title">Wedding Gift</h2>
 <p class="gift-intro">Doa restu Anda adalah hadiah terindah. Jika berkenan, tanda kasih dapat disampaikan melalui rekening berikut.</p>
 <div class="gift-grid">
 <article class="gift-card"><div class="eyebrow">SeaBank</div><h3>Setia Gunarif</h3><p class="bank-number">901583538635</p><button class="copy-button copyBank" type="button" data-account="901583538635">Salin Nomor Rekening</button><span class="copy-feedback" aria-live="polite"></span></article>
 <article class="gift-card"><div class="eyebrow">SeaBank</div><h3>Dewi Rusnaningsih</h3><p class="bank-number">901341325151</p><button class="copy-button copyBank" type="button" data-account="901341325151">Salin Nomor Rekening</button><span class="copy-feedback" aria-live="polite"></span></article>
-</div></div></section><section hidden class="section farewell" id="penutup"><div class="wrap"><div class="thanks">Terima kasih</div><p>Atas doa dan kehadiran yang diberikan.</p><p class="couple-sign">Setia Gunarif &amp; Dewi Rusnaningsih</p></div></section></main><div class="floating-tools"><button id="musicToggle" aria-label="Nyalakan musik" title="Musik">♫</button><button id="autoToggle" aria-label="Putar slide otomatis" title="Slide otomatis">▶</button></div><div class="slide-progress" id="slideProgress"></div><nav class="nav" aria-label="Navigasi undangan"><button class="nav-arrow" id="prevSlide" aria-label="Slide sebelumnya">‹</button><div class="nav-inner"><button class="nav-item" data-slide="ayat"><span aria-hidden="true">✧</span>Ayat</button><button class="nav-item" data-slide="undangan"><span aria-hidden="true">✉</span>Salam</button><button class="nav-item" data-slide="wanita"><span aria-hidden="true">♡</span>Dewi</button><button class="nav-item" data-slide="pria"><span aria-hidden="true">♡</span>Setia</button><button class="nav-item" data-slide="acara"><span aria-hidden="true">▦</span>Acara</button><button class="nav-item" data-slide="lokasi"><span aria-hidden="true">⌖</span>Lokasi</button><button class="nav-item" data-slide="kisah"><span aria-hidden="true">▧</span>Galeri</button><button class="nav-item" data-slide="buku-tamu"><span aria-hidden="true">☏</span>Ucapan</button><button class="nav-item" data-slide="hadiah"><span aria-hidden="true">◇</span>Hadiah</button><button class="nav-item" data-slide="penutup"><span aria-hidden="true">✓</span>Penutup</button></div><button class="nav-arrow" id="nextSlide" aria-label="Slide berikutnya">›</button></nav></div></div><script>
+</div></div></section><section class="section farewell" id="penutup"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="thanks">Terima kasih</div><p>Atas doa dan kehadiran yang diberikan.</p><p class="couple-sign">Setia Gunarif &amp; Dewi Rusnaningsih</p></div></section></main><div class="floating-tools"><button id="musicToggle" aria-label="Nyalakan musik" title="Musik">♫</button><button id="autoToggle" aria-label="Putar slide otomatis" title="Slide otomatis">▶</button></div><div class="slide-progress" id="slideProgress"></div><nav class="nav" aria-label="Navigasi undangan"><button class="nav-arrow" id="prevSlide" aria-label="Slide sebelumnya">‹</button><div class="nav-inner"><button class="nav-item" data-slide="ayat"><span aria-hidden="true">✧</span>Ayat</button><button class="nav-item" data-slide="undangan"><span aria-hidden="true">✉</span>Salam</button><button class="nav-item" data-slide="wanita"><span aria-hidden="true">♡</span>Dewi</button><button class="nav-item" data-slide="pria"><span aria-hidden="true">♡</span>Setia</button><button class="nav-item" data-slide="acara"><span aria-hidden="true">▦</span>Acara</button><button class="nav-item" data-slide="lokasi"><span aria-hidden="true">⌖</span>Lokasi</button><button class="nav-item" data-slide="kisah"><span aria-hidden="true">▧</span>Galeri</button><button class="nav-item" data-slide="buku-tamu"><span aria-hidden="true">☏</span>Ucapan</button><button class="nav-item" data-slide="hadiah"><span aria-hidden="true">◇</span>Hadiah</button><button class="nav-item" data-slide="penutup"><span aria-hidden="true">✓</span>Penutup</button></div><button class="nav-arrow" id="nextSlide" aria-label="Slide berikutnya">›</button></nav></div></div><script>
 const EVENT_DATE="2027-03-20T00:00:00+07:00";
 
 
@@ -99,30 +118,46 @@ if(dbReady){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KE
 document.getElementById("commentForm").addEventListener("submit",async function(event){event.preventDefault();if(!dbReady){status.textContent="Buku tamu belum aktif.";return}const form=event.currentTarget;if(form.elements.website.value)return;const guest=document.getElementById("commentName").value.trim(),message=document.getElementById("commentMessage").value.trim();if(!guest||!message)return;submit.disabled=true;status.textContent="Mengirim ucapan…";const result=await db.from(TABLE_NAME).insert({guest_name:guest,message:message});if(result.error){status.textContent="Ucapan belum berhasil dikirim. Silakan coba lagi.";submit.disabled=false;return}form.reset();status.textContent="Terima kasih, ucapan Anda sudah tersimpan.";await loadComments();submit.disabled=false});
 
 
-const slides=[...document.querySelectorAll("main .section")], navItems=[...document.querySelectorAll(".nav-item")];
-const music=document.getElementById("weddingMusic"),musicToggle=document.getElementById("musicToggle"),autoToggle=document.getElementById("autoToggle");
-let current=0,timer=null;
-function showSlide(i){
+
+const slides=[...document.querySelectorAll("main .section")],navItems=[...document.querySelectorAll(".nav-item")],navInner=document.querySelector(".nav-inner");
+const music=document.getElementById("weddingMusic"),musicToggle=document.getElementById("musicToggle"),autoToggle=document.getElementById("autoToggle"),invitation=document.getElementById("invitationPage");
+let current=0,timer=null,framePending=false,opened=false;
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setActive(i){
  current=Math.max(0,Math.min(slides.length-1,i));
- slides.forEach((el,j)=>{el.hidden=j!==current;if(j===current)el.scrollTop=0});
  navItems.forEach((el,j)=>{el.classList.toggle("active",j===current);if(j===current)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")});
- navItems[current].scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+ const active=navItems[current];
+ navInner.scrollTo({left:active.offsetLeft-navInner.offsetLeft-(navInner.clientWidth-active.offsetWidth)/2,behavior:reduceMotion?"auto":"smooth"});
  document.getElementById("slideProgress").textContent=(current+1)+" / "+slides.length;
- document.getElementById("prevSlide").disabled=current===0;document.getElementById("nextSlide").disabled=current===slides.length-1;
+ document.getElementById("prevSlide").disabled=current===0;
+ document.getElementById("nextSlide").disabled=current===slides.length-1;
 }
-function toggleAuto(force){if(timer){clearInterval(timer);timer=null;}else if(force!==false){timer=setInterval(()=>showSlide((current+1)%slides.length),10000)}autoToggle.textContent=timer?"Ⅱ":"▶";autoToggle.setAttribute("aria-label",timer?"Jeda slide otomatis":"Putar slide otomatis")}
+function showSlide(i){
+ i=Math.max(0,Math.min(slides.length-1,i));setActive(i);
+ slides[i].scrollIntoView({block:"start",behavior:reduceMotion?"auto":"smooth"});
+}
+function updateActive(){
+ framePending=false;if(!opened)return;
+ const reference=(window.innerHeight-document.querySelector(".nav").offsetHeight)*.45;
+ let i=0;slides.forEach((el,j)=>{if(el.getBoundingClientRect().top<=reference)i=j});
+ if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)i=slides.length-1;
+ if(i!==current)setActive(i);
+}
+window.addEventListener("scroll",()=>{if(!framePending){framePending=true;requestAnimationFrame(updateActive)}},{passive:true});
+function stopAuto(){if(timer){clearInterval(timer);timer=null}autoToggle.textContent="▶";autoToggle.setAttribute("aria-label","Putar slide otomatis")}
+function toggleAuto(){if(timer){stopAuto();return}timer=setInterval(()=>{if(current>=slides.length-1)stopAuto();else showSlide(current+1)},10000);autoToggle.textContent="Ⅱ";autoToggle.setAttribute("aria-label","Jeda slide otomatis")}
 function soundState(){musicToggle.textContent=music.paused?"♪":"♫";musicToggle.setAttribute("aria-label",music.paused?"Nyalakan musik":"Matikan musik")}
 music.addEventListener("play",soundState);music.addEventListener("pause",soundState);
-document.getElementById("openInvitation").addEventListener("click",e=>{e.preventDefault();document.getElementById("home").hidden=true;document.getElementById("invitationPage").hidden=false;showSlide(0);music.play().catch(soundState)});
-navItems.forEach((el,i)=>el.addEventListener("click",()=>{if(timer)toggleAuto(false);showSlide(i)}));
-document.getElementById("prevSlide").onclick=()=>showSlide(current-1);
-document.getElementById("nextSlide").onclick=()=>showSlide(current+1);
+document.getElementById("openInvitation").addEventListener("click",e=>{e.preventDefault();document.getElementById("home").hidden=true;invitation.hidden=false;opened=true;window.scrollTo({top:0,behavior:"instant"});setActive(0);music.play().catch(soundState)});
+navItems.forEach((el,i)=>el.addEventListener("click",()=>{stopAuto();showSlide(i)}));
+document.getElementById("prevSlide").onclick=()=>{stopAuto();showSlide(current-1)};
+document.getElementById("nextSlide").onclick=()=>{stopAuto();showSlide(current+1)};
 musicToggle.onclick=()=>music.paused?music.play().catch(soundState):music.pause();
-autoToggle.onclick=()=>toggleAuto();
-document.addEventListener("visibilitychange",()=>{if(document.hidden){music.pause();if(timer)toggleAuto(false)}});
-let startX=0,startY=0;document.querySelector("main").addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
-document.querySelector("main").addEventListener("touchend",e=>{let x=e.changedTouches[0].clientX-startX,y=e.changedTouches[0].clientY-startY;if(Math.abs(x)>70&&Math.abs(x)>Math.abs(y)*1.5)showSlide(current+(x<0?1:-1))},{passive:true});
-document.addEventListener("keydown",e=>{if(document.getElementById("invitationPage").hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight")showSlide(current+1);if(e.key==="ArrowLeft")showSlide(current-1)});
+autoToggle.onclick=toggleAuto;
+document.addEventListener("visibilitychange",()=>{if(document.hidden){music.pause();stopAuto()}});
+window.addEventListener("wheel",stopAuto,{passive:true});
+window.addEventListener("touchstart",e=>{if(!e.target.closest(".floating-tools"))stopAuto()},{passive:true});
+document.addEventListener("keydown",e=>{if(!opened||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key==="ArrowRight"){stopAuto();showSlide(current+1)}if(e.key==="ArrowLeft"){stopAuto();showSlide(current-1)}});
 document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Setia Dewi//Wedding//ID","BEGIN:VEVENT","UID:setia-dewi-20270320","DTSTAMP:20261218T000000Z","DTSTART:20270320T010000Z","SUMMARY:Pernikahan Setia Gunarif & Dewi Rusnaningsih","LOCATION:Auditorium Linggarjati","END:VEVENT","END:VCALENDAR"];const a=document.createElement("a");const url=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/calendar"}));a.href=url;a.download="Setia-Dewi.ics";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 </script></body></html>
