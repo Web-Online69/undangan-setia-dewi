@@ -100,6 +100,25 @@ body{height:auto;min-height:100%;overflow:visible;overflow-x:clip}
 @keyframes albumBookBack{0%{opacity:1;transform:rotateY(0deg);filter:brightness(1)}70%{opacity:1;transform:rotateY(73deg);filter:brightness(.65)}100%{opacity:0;transform:rotateY(98deg);filter:brightness(.38)}}
 @media(prefers-reduced-motion:reduce){.photo-motion.motion-pending,.photo-motion.motion-revealed{opacity:1;transform:none;animation:none!important}.gallery-stage .gallery-slide.is-leaving{opacity:0!important}.gallery-stage .gallery-slide.is-active{opacity:1;transform:none;filter:none;animation:none!important}}
 
+
+/* Page-by-page native snap, with long content still scrollable. */
+html.invitation-open{scroll-snap-type:y mandatory;scroll-padding:0 0 calc(var(--navh) + env(safe-area-inset-bottom,0px)) 0}
+.invitation-page{padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px))}
+.invitation-page .section{min-height:calc(100svh - var(--navh) - env(safe-area-inset-bottom,0px));scroll-snap-align:start;scroll-snap-stop:always;padding:clamp(22px,4svh,48px) 24px}
+#wanita .portrait-photo,#pria .portrait-photo{height:clamp(150px,calc(100svh - var(--navh) - 225px),370px);width:auto;max-width:78%;aspect-ratio:2/3;margin-bottom:14px}
+#wanita .person-card h3,#pria .person-card h3{margin:8px 0;font-size:clamp(29px,5vw,44px)}
+#wanita .parents,#pria .parents{font-size:clamp(16px,3.8vw,19px);margin:6px auto}
+#kisah{padding:clamp(18px,3svh,36px) 20px}
+#kisah .section-title{font-size:clamp(32px,5.8vw,46px);margin:5px 0 8px}
+#kisah .story-card{font-size:clamp(15px,3.6vw,17px);line-height:1.35}
+#kisah .royal-gallery{width:min(100%,330px,max(145px,calc((100svh - var(--navh) - 270px) * .66)));margin:14px auto 0}
+#kisah .gallery-toolbar{margin:7px 0}
+#kisah .gallery-thumb{flex-basis:40px}
+.photo-motion.motion-revealed{animation-duration:1.65s}
+.gallery-stage .gallery-slide.is-active.album-bottom,.gallery-stage .gallery-slide.is-active.album-left,.gallery-stage .gallery-slide.is-active.album-right,.gallery-stage .gallery-slide.is-active.album-book,.gallery-stage .gallery-slide.is-leaving,.gallery-stage .gallery-slide.is-leaving.album-book-out,.gallery-stage .gallery-slide.is-leaving.album-book-out.reverse{animation-duration:1.55s}
+@media(max-height:560px){#wanita .portrait-photo,#pria .portrait-photo{height:clamp(130px,calc(100svh - var(--navh) - 190px),210px)}#kisah .royal-gallery{width:min(100%,170px)}}
+@media(prefers-reduced-motion:reduce){html.invitation-open{scroll-behavior:auto}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div>
@@ -189,7 +208,7 @@ function setActive(i){
 }
 function showSlide(i){
  i=Math.max(0,Math.min(slides.length-1,i));setActive(i);
- slides[i].scrollIntoView({block:"start",behavior:reduceMotion?"auto":"smooth"});
+ slides[i].scrollIntoView({block:"start",behavior:reduceMotion?"instant":"smooth"});
 }
 function updateActive(){
  framePending=false;if(!opened)return;
@@ -203,7 +222,7 @@ function stopAuto(){if(timer){clearInterval(timer);timer=null}autoToggle.textCon
 function toggleAuto(){if(timer){stopAuto();return}timer=setInterval(()=>{if(current>=slides.length-1)stopAuto();else showSlide(current+1)},10000);autoToggle.textContent="Ⅱ";autoToggle.setAttribute("aria-label","Jeda slide otomatis")}
 function soundState(){musicToggle.textContent=music.paused?"♪":"♫";musicToggle.setAttribute("aria-label",music.paused?"Nyalakan musik":"Matikan musik")}
 music.addEventListener("play",soundState);music.addEventListener("pause",soundState);
-document.getElementById("openInvitation").addEventListener("click",e=>{e.preventDefault();document.getElementById("home").hidden=true;invitation.hidden=false;opened=true;window.scrollTo({top:0,behavior:"instant"});setActive(0);music.play().catch(soundState)});
+document.getElementById("openInvitation").addEventListener("click",e=>{e.preventDefault();document.getElementById("home").hidden=true;invitation.hidden=false;opened=true;document.documentElement.classList.add("invitation-open");window.scrollTo({top:0,behavior:"instant"});setActive(0);music.play().catch(soundState)});
 navItems.forEach((el,i)=>el.addEventListener("click",()=>{stopAuto();showSlide(i)}));
 document.getElementById("prevSlide").onclick=()=>{stopAuto();showSlide(current-1)};
 document.getElementById("nextSlide").onclick=()=>{stopAuto();showSlide(current+1)};
@@ -211,24 +230,57 @@ musicToggle.onclick=()=>music.paused?music.play().catch(soundState):music.pause(
 autoToggle.onclick=toggleAuto;
 document.addEventListener("visibilitychange",()=>{if(document.hidden){music.pause();stopAuto()}});
 window.addEventListener("wheel",stopAuto,{passive:true});
+/* One deliberate desktop wheel gesture = one compact page; long pages remain native. */
+let wheelLocked=false,wheelIdle=0,wheelDistance=0;
+window.addEventListener("wheel",e=>{
+ if(!opened||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY||e.target.closest?.("textarea,input,select,.nav-inner,.gallery-thumbs"))return;
+ if(wheelLocked){e.preventDefault();clearTimeout(wheelIdle);wheelIdle=setTimeout(()=>{wheelLocked=false;wheelDistance=0},300);return}
+ const view=window.innerHeight-document.querySelector(".nav").getBoundingClientRect().height;
+ const at=slides.findIndex(section=>Math.abs(section.getBoundingClientRect().top)<18);
+ if(at<0||slides[at].getBoundingClientRect().height>view+24)return;
+ const direction=Math.sign(e.deltaY),next=at+direction;
+ if(next<0||next>=slides.length)return;
+ e.preventDefault();
+ wheelDistance+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?view:1);
+ clearTimeout(wheelIdle);wheelIdle=setTimeout(()=>{wheelLocked=false;wheelDistance=0},300);
+ if(Math.abs(wheelDistance)<18)return;
+ wheelLocked=true;showSlide(next);
+},{passive:false});
 window.addEventListener("touchstart",e=>{if(!e.target.closest(".floating-tools"))stopAuto()},{passive:true});
 document.addEventListener("keydown",e=>{if(!opened||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key==="ArrowRight"){stopAuto();showSlide(current+1)}if(e.key==="ArrowLeft"){stopAuto();showSlide(current-1)}});
 document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Setia Dewi//Wedding//ID","BEGIN:VEVENT","UID:setia-dewi-20270320","DTSTAMP:20261218T000000Z","DTSTART:20270320T010000Z","SUMMARY:Pernikahan Setia Gunarif & Dewi Rusnaningsih","LOCATION:Auditorium Linggarjati","END:VEVENT","END:VCALENDAR"];const a=document.createElement("a");const url=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/calendar"}));a.href=url;a.download="Setia-Dewi.ics";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 
-/* Reveal portraits from alternating sides when they enter the viewport. */
+/* Only start the reveal when the scroll comes to rest; re-arm offscreen pages. */
 (function(){
- if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const targets=[...document.querySelectorAll("#wanita .portrait-photo,#pria .portrait-photo,#wanita .person-card .eyebrow,#pria .person-card .eyebrow,#wanita .person-card h3,#pria .person-card h3,#wanita .person-card .parents,#pria .person-card .parents,#kisah .story-card,#kisah .royal-gallery")];
- const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;entry.target.classList.remove("motion-pending");entry.target.classList.add("motion-revealed");observer.unobserve(entry.target);})},{threshold:.12,rootMargin:"0px 0px -24px 0px"});
- targets.forEach(el=>{el.classList.add("photo-motion","motion-pending");observer.observe(el)});
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const groups=["wanita","pria","kisah"].map(id=>{
+  const section=document.getElementById(id),items=[...section.querySelectorAll(id==="kisah"?".story-card,.royal-gallery":".portrait-photo,.person-card .eyebrow,.person-card h3,.person-card .parents")];
+  items.forEach(el=>el.classList.add("photo-motion","motion-pending"));return {section,items};
+ });
+ let revealTimer;
+ function revealSettled(){
+  if(!opened)return;
+  const view=window.innerHeight-document.querySelector(".nav").getBoundingClientRect().height;
+  groups.forEach(({section,items})=>{
+   const r=section.getBoundingClientRect(),intersection=Math.max(0,Math.min(r.bottom,view)-Math.max(r.top,0));
+   if(intersection<1){items.forEach(el=>{el.classList.remove("motion-revealed");el.classList.add("motion-pending")});return}
+   if(intersection<Math.min(r.height,view)*.72)return;
+   items.forEach(el=>{if(!el.classList.contains("motion-pending"))return;const box=el.getBoundingClientRect();if(box.bottom<=0||box.top>=view)return;el.classList.remove("motion-pending");el.classList.add("motion-revealed")});
+  });
+ }
+ function schedule(){clearTimeout(revealTimer);revealTimer=setTimeout(revealSettled,240)}
+ window.addEventListener("scroll",schedule,{passive:true});
+ window.addEventListener("resize",schedule,{passive:true});
+ document.getElementById("openInvitation").addEventListener("click",schedule);
+ document.addEventListener("scrollend",schedule,{passive:true});
 })();
 /* Independent gallery playback, running only while the gallery is on screen. */
 (function(){
  const root=document.getElementById("royalGallery");if(!root)return;
  const photos=[...root.querySelectorAll(".gallery-slide")],choices=[...root.querySelectorAll("[data-photo]")],play=root.querySelector(".gallery-play"),counter=root.querySelector(".gallery-count"),thumbs=root.querySelector(".gallery-thumbs");
  let active=0,sequence=0,transitionTimer=null,autoplay=!window.matchMedia("(prefers-reduced-motion: reduce)").matches,visible=false,timer=null;
- function syncPlay(){play.textContent=autoplay?"Ⅱ":"▶";play.setAttribute("aria-label",autoplay?"Jeda slideshow":"Putar slideshow");if(timer){clearInterval(timer);timer=null}if(autoplay&&visible&&!document.hidden)timer=setInterval(()=>show(active+1),4500)}
+ function syncPlay(){play.textContent=autoplay?"Ⅱ":"▶";play.setAttribute("aria-label",autoplay?"Jeda slideshow":"Putar slideshow");if(timer){clearInterval(timer);timer=null}if(autoplay&&visible&&!document.hidden)timer=setInterval(()=>show(active+1),6500)}
  function show(index){
  const next=(index+photos.length)%photos.length,prior=active,back=index<active,changed=next!==prior;
  if(!changed&&transitionTimer)return;
@@ -242,7 +294,7 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
   oldPhoto.classList.add("is-leaving");
   if(effect==="album-book"){oldPhoto.classList.add("album-book-out");if(back)oldPhoto.classList.add("reverse")}
   newPhoto.classList.add(back&&effect==="album-left"?"album-right":back&&effect==="album-right"?"album-left":effect);
-  transitionTimer=setTimeout(()=>{oldPhoto.classList.remove("is-leaving","album-book-out","reverse");newPhoto.classList.remove("album-book","album-bottom","album-left","album-right");transitionTimer=null},1080);
+  transitionTimer=setTimeout(()=>{oldPhoto.classList.remove("is-leaving","album-book-out","reverse");newPhoto.classList.remove("album-book","album-bottom","album-left","album-right");transitionTimer=null},1650);
  }
  choices.forEach(btn=>{const selected=Number(btn.dataset.photo)===active;btn.classList.toggle("is-active",selected);btn.setAttribute("aria-current",String(selected))});
  counter.textContent=(active+1)+" / "+photos.length;
@@ -254,7 +306,7 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
  choices.forEach(btn=>btn.addEventListener("click",()=>select(Number(btn.dataset.photo))));
  play.addEventListener("click",()=>{autoplay=!autoplay;syncPlay()});
  document.addEventListener("visibilitychange",syncPlay);
- if("IntersectionObserver" in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncPlay()},{threshold:.2}).observe(root)}else{visible=true;syncPlay()}
+ if("IntersectionObserver" in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncPlay()},{threshold:.7}).observe(root.querySelector(".gallery-stage"))}else{visible=true;syncPlay()}
  show(0);syncPlay();
 })();
 </script></body></html>
