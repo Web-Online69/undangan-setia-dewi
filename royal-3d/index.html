@@ -114,10 +114,19 @@ html.invitation-open{scroll-snap-type:y mandatory;scroll-padding:0 0 calc(var(--
 #kisah .royal-gallery{width:min(100%,330px,max(145px,calc((100svh - var(--navh) - 270px) * .66)));margin:14px auto 0}
 #kisah .gallery-toolbar{margin:7px 0}
 #kisah .gallery-thumb{flex-basis:40px}
-.photo-motion.motion-revealed{animation-duration:1.65s}
-.gallery-stage .gallery-slide.is-active.album-bottom,.gallery-stage .gallery-slide.is-active.album-left,.gallery-stage .gallery-slide.is-active.album-right,.gallery-stage .gallery-slide.is-active.album-book,.gallery-stage .gallery-slide.is-leaving,.gallery-stage .gallery-slide.is-leaving.album-book-out,.gallery-stage .gallery-slide.is-leaving.album-book-out.reverse{animation-duration:1.55s}
+.photo-motion.motion-revealed{animation-duration:.825s}
+.gallery-stage .gallery-slide.is-active.album-bottom,.gallery-stage .gallery-slide.is-active.album-left,.gallery-stage .gallery-slide.is-active.album-right,.gallery-stage .gallery-slide.is-active.album-book,.gallery-stage .gallery-slide.is-leaving,.gallery-stage .gallery-slide.is-leaving.album-book-out,.gallery-stage .gallery-slide.is-leaving.album-book-out.reverse{animation-duration:.775s}
 @media(max-height:560px){#wanita .portrait-photo,#pria .portrait-photo{height:clamp(130px,calc(100svh - var(--navh) - 190px),210px)}#kisah .royal-gallery{width:min(100%,170px)}}
 @media(prefers-reduced-motion:reduce){html.invitation-open{scroll-behavior:auto}}
+
+
+/* Gentle zoom-in for wedding text, retaining the existing left/right photo reveals. */
+.text-motion.motion-pending{opacity:0;transform:scale(.83) translateY(9px)}
+.text-motion.motion-revealed{animation:royalTextZoom .75s cubic-bezier(.18,.72,.25,1) var(--photo-delay,0ms) both}
+@keyframes royalTextZoom{0%{opacity:0;transform:scale(.83) translateY(9px)}68%{opacity:1;transform:scale(1.015) translateY(0)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.cover-inner>.eyebrow,.cover-inner>h1,.cover-inner>.cover-prelude,.cover-inner>.full-names,.cover-inner>.cover-date,.cover-inner>.cover-cultural,.cover-inner>.recipient,.cover-inner>.cover-footer{animation:royalTextZoom .75s cubic-bezier(.18,.72,.25,1) both}
+.cover-inner>h1{animation-delay:80ms}.cover-inner>.full-names,.cover-inner>.cover-date{animation-delay:130ms}.cover-inner>.recipient,.cover-inner>.cover-footer{animation-delay:180ms}
+@media(prefers-reduced-motion:reduce){.text-motion.motion-pending,.text-motion.motion-revealed{opacity:1;transform:none;animation:none!important}}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
@@ -254,9 +263,27 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
 /* Only start the reveal when the scroll comes to rest; re-arm offscreen pages. */
 (function(){
  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const groups=["wanita","pria","kisah"].map(id=>{
-  const section=document.getElementById(id),items=[...section.querySelectorAll(id==="kisah"?".story-card,.royal-gallery":".portrait-photo,.person-card .eyebrow,.person-card h3,.person-card .parents")];
-  items.forEach(el=>el.classList.add("photo-motion","motion-pending"));return {section,items};
+ const selectors={
+  ayat:".mini-kayon,.section-title,.verse",
+  undangan:".bismillah,.eyebrow,.section-title,.ornament,.intro-copy",
+  wanita:".portrait-photo,.person-card .eyebrow,.person-card h3,.person-card .parents",
+  pria:".portrait-photo,.person-card .eyebrow,.person-card h3,.person-card .parents",
+  acara:".wrap>.eyebrow,.section-title,.event-card,.countdown",
+  lokasi:".wrap>.eyebrow,.section-title,.location-card",
+  kisah:".wrap>.eyebrow,.section-title,.story-card,.royal-gallery",
+  "buku-tamu":".wrap>.center>.eyebrow,.section-title,.lede",
+  hadiah:".wrap>.eyebrow,.section-title,.gift-intro,.gift-card",
+  penutup:".thanks,.wrap>p"
+ };
+ const groups=Object.entries(selectors).map(([id,selector])=>{
+  const section=document.getElementById(id),items=[...section.querySelectorAll(selector)];
+  items.forEach((el,i)=>{
+   const photo=el.matches(".portrait-photo,.royal-gallery,.mini-kayon");
+   el.classList.add("photo-motion","motion-pending");
+   if(!photo)el.classList.add("text-motion");
+   el.style.setProperty("--photo-delay",Math.min(i*65,195)+"ms");
+  });
+  return {section,items};
  });
  let revealTimer;
  function revealSettled(){
@@ -269,11 +296,11 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
    items.forEach(el=>{if(!el.classList.contains("motion-pending"))return;const box=el.getBoundingClientRect();if(box.bottom<=0||box.top>=view)return;el.classList.remove("motion-pending");el.classList.add("motion-revealed")});
   });
  }
- function schedule(){clearTimeout(revealTimer);revealTimer=setTimeout(revealSettled,240)}
+ function schedule(){clearTimeout(revealTimer);revealTimer=setTimeout(revealSettled,105)}
  window.addEventListener("scroll",schedule,{passive:true});
  window.addEventListener("resize",schedule,{passive:true});
  document.getElementById("openInvitation").addEventListener("click",schedule);
- document.addEventListener("scrollend",schedule,{passive:true});
+ document.addEventListener("scrollend",()=>{clearTimeout(revealTimer);revealSettled()},{passive:true});
 })();
 /* Independent gallery playback, running only while the gallery is on screen. */
 (function(){
@@ -294,7 +321,7 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
   oldPhoto.classList.add("is-leaving");
   if(effect==="album-book"){oldPhoto.classList.add("album-book-out");if(back)oldPhoto.classList.add("reverse")}
   newPhoto.classList.add(back&&effect==="album-left"?"album-right":back&&effect==="album-right"?"album-left":effect);
-  transitionTimer=setTimeout(()=>{oldPhoto.classList.remove("is-leaving","album-book-out","reverse");newPhoto.classList.remove("album-book","album-bottom","album-left","album-right");transitionTimer=null},1650);
+  transitionTimer=setTimeout(()=>{oldPhoto.classList.remove("is-leaving","album-book-out","reverse");newPhoto.classList.remove("album-book","album-bottom","album-left","album-right");transitionTimer=null},850);
  }
  choices.forEach(btn=>{const selected=Number(btn.dataset.photo)===active;btn.classList.toggle("is-active",selected);btn.setAttribute("aria-current",String(selected))});
  counter.textContent=(active+1)+" / "+photos.length;
