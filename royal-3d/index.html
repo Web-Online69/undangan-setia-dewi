@@ -69,6 +69,37 @@ body{height:auto;min-height:100%;overflow:visible;overflow-x:clip}
 .gallery-thumb img{display:block;width:100%;height:auto;aspect-ratio:1021/1536;object-fit:contain}.gallery-thumb.is-active{border-color:#9f6929;opacity:1}.gallery-thumb:hover{opacity:1}
 @media(prefers-reduced-motion:reduce){.gallery-stage .gallery-slide,.gallery-stage .gallery-slide.is-active{transition:none;animation:none}}
 .invitation-page:has(.nav-item[data-slide="kisah"].active) .slide-progress{display:none}
+
+/* Scroll-triggered portraits and cinematic album, without scroll locking. */
+.photo-motion{--photo-x:0px;--photo-y:34px;--photo-tilt:0deg;--photo-delay:0ms}
+#wanita .portrait-photo{--photo-x:-72px;--photo-y:18px;--photo-tilt:5deg}
+#pria .portrait-photo{--photo-x:72px;--photo-y:18px;--photo-tilt:-5deg}
+#wanita .person-card .eyebrow,#pria .person-card .eyebrow{--photo-delay:80ms}
+#wanita .person-card h3,#pria .person-card h3{--photo-delay:160ms}
+#wanita .person-card .parents,#pria .person-card .parents{--photo-delay:240ms}
+.photo-motion.motion-pending{opacity:0;transform:translate3d(var(--photo-x),var(--photo-y),0) rotate(var(--photo-tilt)) scale(.96)}
+.photo-motion.motion-revealed{animation:photoScrollEnter 1s cubic-bezier(.2,.75,.2,1) var(--photo-delay) both}
+@keyframes photoScrollEnter{from{opacity:0;transform:translate3d(var(--photo-x),var(--photo-y),0) rotate(var(--photo-tilt)) scale(.96)}to{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
+.gallery-stage{perspective:1100px;transform-style:flat;background:#4c2b20}
+.gallery-stage .gallery-slide{transition:none;backface-visibility:hidden;transform-origin:center;will-change:auto}
+.gallery-stage .gallery-slide.is-active{opacity:1;z-index:1;animation:none;transform:none}
+.gallery-stage .gallery-slide.is-leaving{opacity:1;z-index:1;animation:albumFadeOut .95s ease both}
+.gallery-stage .gallery-slide.is-active.album-bottom{z-index:2;animation:albumBottom .95s cubic-bezier(.22,.75,.24,1) both}
+.gallery-stage .gallery-slide.is-active.album-left{z-index:2;animation:albumLeft .95s cubic-bezier(.22,.75,.24,1) both}
+.gallery-stage .gallery-slide.is-active.album-right{z-index:2;animation:albumRight .95s cubic-bezier(.22,.75,.24,1) both}
+.gallery-stage .gallery-slide.is-active.album-book{z-index:1;animation:albumBookIn 1s ease-out both}
+.gallery-stage .gallery-slide.is-leaving.album-book-out{z-index:2;transform-origin:left center;animation:albumBookOut 1s cubic-bezier(.4,.05,.24,1) both}
+.gallery-stage .gallery-slide.is-leaving.album-book-out.reverse{transform-origin:right center;animation:albumBookBack 1s cubic-bezier(.4,.05,.24,1) both}
+.gallery-stage::after{z-index:3}
+@keyframes albumBottom{from{opacity:.2;transform:translate3d(0,78%,0) scale(.97)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes albumLeft{from{opacity:.1;transform:translate3d(-85%,0,0) scale(.98)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes albumRight{from{opacity:.1;transform:translate3d(85%,0,0) scale(.98)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes albumFadeOut{0%,25%{opacity:1}100%{opacity:0}}
+@keyframes albumBookIn{0%{opacity:.65;transform:scale(.96);filter:brightness(.7)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
+@keyframes albumBookOut{0%{opacity:1;transform:rotateY(0deg);filter:brightness(1)}70%{opacity:1;transform:rotateY(-73deg);filter:brightness(.65)}100%{opacity:0;transform:rotateY(-98deg);filter:brightness(.38)}}
+@keyframes albumBookBack{0%{opacity:1;transform:rotateY(0deg);filter:brightness(1)}70%{opacity:1;transform:rotateY(73deg);filter:brightness(.65)}100%{opacity:0;transform:rotateY(98deg);filter:brightness(.38)}}
+@media(prefers-reduced-motion:reduce){.photo-motion.motion-pending,.photo-motion.motion-revealed{opacity:1;transform:none;animation:none!important}.gallery-stage .gallery-slide.is-leaving{opacity:0!important}.gallery-stage .gallery-slide.is-active{opacity:1;transform:none;filter:none;animation:none!important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div>
@@ -185,14 +216,34 @@ document.addEventListener("keydown",e=>{if(!opened||/INPUT|TEXTAREA|BUTTON/.test
 document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Setia Dewi//Wedding//ID","BEGIN:VEVENT","UID:setia-dewi-20270320","DTSTAMP:20261218T000000Z","DTSTART:20270320T010000Z","SUMMARY:Pernikahan Setia Gunarif & Dewi Rusnaningsih","LOCATION:Auditorium Linggarjati","END:VEVENT","END:VCALENDAR"];const a=document.createElement("a");const url=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/calendar"}));a.href=url;a.download="Setia-Dewi.ics";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 
+/* Reveal portraits from alternating sides when they enter the viewport. */
+(function(){
+ if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const targets=[...document.querySelectorAll("#wanita .portrait-photo,#pria .portrait-photo,#wanita .person-card .eyebrow,#pria .person-card .eyebrow,#wanita .person-card h3,#pria .person-card h3,#wanita .person-card .parents,#pria .person-card .parents,#kisah .story-card,#kisah .royal-gallery")];
+ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;entry.target.classList.remove("motion-pending");entry.target.classList.add("motion-revealed");observer.unobserve(entry.target);})},{threshold:.12,rootMargin:"0px 0px -24px 0px"});
+ targets.forEach(el=>{el.classList.add("photo-motion","motion-pending");observer.observe(el)});
+})();
 /* Independent gallery playback, running only while the gallery is on screen. */
 (function(){
  const root=document.getElementById("royalGallery");if(!root)return;
  const photos=[...root.querySelectorAll(".gallery-slide")],choices=[...root.querySelectorAll("[data-photo]")],play=root.querySelector(".gallery-play"),counter=root.querySelector(".gallery-count"),thumbs=root.querySelector(".gallery-thumbs");
- let active=0,autoplay=!window.matchMedia("(prefers-reduced-motion: reduce)").matches,visible=false,timer=null;
+ let active=0,sequence=0,transitionTimer=null,autoplay=!window.matchMedia("(prefers-reduced-motion: reduce)").matches,visible=false,timer=null;
  function syncPlay(){play.textContent=autoplay?"Ⅱ":"▶";play.setAttribute("aria-label",autoplay?"Jeda slideshow":"Putar slideshow");if(timer){clearInterval(timer);timer=null}if(autoplay&&visible&&!document.hidden)timer=setInterval(()=>show(active+1),4500)}
- function show(index){active=(index+photos.length)%photos.length;
- photos.forEach((img,i)=>{img.classList.toggle("is-active",i===active);if(i===active)img.removeAttribute("aria-hidden");else img.setAttribute("aria-hidden","true")});
+ function show(index){
+ const next=(index+photos.length)%photos.length,prior=active,back=index<active,changed=next!==prior;
+ if(!changed&&transitionTimer)return;
+ if(transitionTimer){clearTimeout(transitionTimer);transitionTimer=null}
+ const motion=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const effects=["album-book","album-bottom","album-left","album-right"];
+ const effect=effects[sequence%effects.length];active=next;
+ photos.forEach((img,i)=>{img.classList.remove("is-leaving","album-book","album-book-out","album-bottom","album-left","album-right","reverse");img.classList.toggle("is-active",i===active);if(i===active)img.removeAttribute("aria-hidden");else img.setAttribute("aria-hidden","true")});
+ if(changed&&motion){
+  sequence++;const oldPhoto=photos[prior],newPhoto=photos[active];
+  oldPhoto.classList.add("is-leaving");
+  if(effect==="album-book"){oldPhoto.classList.add("album-book-out");if(back)oldPhoto.classList.add("reverse")}
+  newPhoto.classList.add(back&&effect==="album-left"?"album-right":back&&effect==="album-right"?"album-left":effect);
+  transitionTimer=setTimeout(()=>{oldPhoto.classList.remove("is-leaving","album-book-out","reverse");newPhoto.classList.remove("album-book","album-bottom","album-left","album-right");transitionTimer=null},1080);
+ }
  choices.forEach(btn=>{const selected=Number(btn.dataset.photo)===active;btn.classList.toggle("is-active",selected);btn.setAttribute("aria-current",String(selected))});
  counter.textContent=(active+1)+" / "+photos.length;
  const selected=thumbs.querySelector(".is-active");if(selected&&visible)thumbs.scrollTo({left:selected.offsetLeft-thumbs.offsetLeft-(thumbs.clientWidth-selected.offsetWidth)/2,behavior:"smooth"});
