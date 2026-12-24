@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#321b16">
+<meta name="theme-color" content="#0b0a09">
 <meta name="description" content="Undangan pernikahan Dewi Rusnaningsih dan Setia Gunarif, Sabtu 20 Maret 2027.">
 <link rel="preload" href="../assets/anugerah-terindah-saxophone.m4a" as="audio" type="audio/mp4">
 <meta property="og:title" content="Dewi & Setia — Undangan Pernikahan">
@@ -130,9 +130,57 @@ html.invitation-open{scroll-snap-type:y mandatory;scroll-padding:0 0 calc(var(--
 @media(prefers-reduced-motion:reduce){.text-motion.motion-pending,.text-motion.motion-revealed{opacity:1;transform:none;animation:none!important}}
 
 .cover .ds-logo{object-fit:contain;width:auto;max-width:67%;height:clamp(145px,29svh,250px);filter:drop-shadow(0 7px 6px #7a4b2845)}@media(max-height:700px){.cover .ds-logo{height:clamp(105px,23svh,180px)}}
+
+/* Royal Black Gold — presentation-only palette; all invitation content and behavior stay intact. */
+:root{
+  color-scheme:dark;
+  --ink:#f4ead3;--muted:#d7c6a5;--gold:#d5af64;--cream:#f6e5bc;--dark:#0d0c0b;
+  --gold-bright:#f4d992;--gold-deep:#a77732;--noir:#080807;--panel:#141210;--line:rgba(213,175,100,.54)
+}
+body{background:radial-gradient(ellipse at 50% 30%,#2b2418 0%,#11100e 44%,#050505 85%);color:var(--ink)}
+.site-shell{background:#0b0a09;border-color:#a37b41;box-shadow:0 0 80px #000b}
+.cover,.section{background:radial-gradient(ellipse at 50% 38%,#211e18 0%,#100f0d 52%,#080807 100%);color:var(--ink)}
+.cover::before,.section::before{content:"";position:absolute;inset:12px;pointer-events:none;border:1px solid rgba(213,175,100,.38);box-shadow:inset 0 0 0 4px rgba(213,175,100,.035);z-index:0}
+.cover-inner,.section>.wrap{z-index:2}
+.frame{isolation:isolate}
+.corner{filter:url("#royal-gold-cutout") drop-shadow(0 2px 5px #000c);opacity:1}
+.gunungan,.mini-kayon,.cover .ds-logo{filter:drop-shadow(0 5px 9px rgba(213,175,100,.22))}
+.eyebrow,.cover .eyebrow,.ornament,.bismillah,.map-icon,.event-time{color:var(--gold-bright)}
+.cover h1,.section-title,.thanks{color:var(--gold-bright);text-shadow:0 2px 9px #0009,0 0 22px rgba(213,175,100,.16)}
+.section-title,h3,.person-card h3,.recipient-name,.couple-sign{color:var(--gold-bright)}
+.cover-prelude,.full-names,.cover-footer,.cover-cultural,.verse,.verse span,.recipient,.cover-date,.couple-sign{color:var(--muted)}
+.cover-date{color:var(--gold-bright)}
+.recipient{border-color:var(--line)}
+.recipient-name{color:var(--gold-bright)}
+.pill,.submit-button,.floating-tools button{background:linear-gradient(145deg,#f4dda2 0%,#d0a558 48%,#b3823a 100%);color:#1b150b;border:1px solid #f1d18c;box-shadow:0 4px 14px #0009,inset 0 1px 0 #fff4c680;font-weight:700}
+button:focus-visible,a:focus-visible{outline-color:var(--gold-bright)}
+.section+.section{border-color:#785d31}
+.portrait-photo,.gallery-stage,.gallery.gallery-temporary img,.gallery img{border-color:var(--gold);background:#12100d;box-shadow:0 8px 26px #000b}
+.gallery-stage::after{box-shadow:inset 0 0 0 1px #d5af64,inset 0 -20px 32px #0005}
+.event-card{border-color:var(--line)}
+.countdown div{border:1px solid #ad8748;background:linear-gradient(155deg,#2d2518,#13110e);color:var(--gold-bright);box-shadow:inset 0 1px 0 #dfbf7b3d}
+.location-card,.comment-form{background:linear-gradient(145deg,#211c14,#0e0d0b);border-color:var(--line);box-shadow:0 8px 20px #0005}
+.location-card h3,.gift-card h3{color:var(--gold-bright)}
+.gift-card{background:linear-gradient(135deg,#2a2419,#14110e 48%,#211b12 100%);color:var(--ink);border-color:#bd9653;box-shadow:0 5px 15px #0008}
+.gift-card .eyebrow,.bank-number{color:var(--gold-bright)}
+.copy-button,.gallery-play{background:#211b11;color:var(--gold-bright);border-color:#c4a05b}
+.copy-feedback,.form-status,.empty-comments,.comment{color:var(--muted)}
+.field label{color:var(--cream)}
+.field input,.field textarea{background:#0b0a09;color:var(--ink);border-color:#866a3b}
+.field input::placeholder,.field textarea::placeholder{color:#ae9e83;opacity:1}
+.field input:focus,.field textarea:focus{outline:1px solid var(--gold-bright);outline-offset:1px}
+.comment{border-color:#5e4c2c}
+.nav{background:linear-gradient(180deg,#1c1914,#070706);border-top-color:#b88c45;box-shadow:0 -4px 18px #0009;color:var(--gold-bright)}
+.nav-item,.nav-arrow{color:#ebd49f}
+.nav-item.active{background:linear-gradient(155deg,#f2d89b,#cda056);color:#17120b;box-shadow:inset 0 1px 0 #fff0bd80}
+.slide-progress,.gallery-arrow,.gallery-count{background:#130f0bea;color:var(--gold-bright);border:1px solid #9a743b}
+.gallery-dot{background:#7d6b48}.gallery-dot.is-active{background:var(--gold-bright)}
+.gallery-thumb.is-active{border-color:var(--gold-bright)}
+@media(max-width:420px){.cover::before,.section::before{inset:8px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
-<body><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div>
+<body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter></defs></svg><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div>
 <div class="cover-inner"><div class="eyebrow">Pawiwahan · Pernikahan</div><img class="gunungan ds-logo" src="assets/logo-ds.webp" alt="Monogram emas DS — Dewi dan Setia" width="600" height="600" decoding="async" fetchpriority="high">
 
 <div class="eyebrow">The Wedding Of</div>
