@@ -189,8 +189,26 @@ button:focus-visible,a:focus-visible{outline-color:var(--gold-bright)}
 .family-nav{font-size:10px}
 @media(max-height:560px){.family-section .section-title{margin:4px 0 9px;font-size:32px}.family-section .family-photo{margin-bottom:9px}.family-section .family-names{font-size:18px;margin-top:5px}}
 
+/* RSVP and guestbook — scoped to this section, keeping the black-gold theme. */
+#buku-tamu .guest-layout{gap:10px}
+#buku-tamu .section-title{margin:5px 0 7px}
+#buku-tamu .lede{margin:0 0 10px}
+#buku-tamu .comment-form{padding:11px}
+#buku-tamu .field{margin-bottom:7px}
+#buku-tamu .field input,#buku-tamu .field textarea,#buku-tamu .field select{width:100%;border:1px solid #866a3b;border-radius:7px;background:#0b0a09;color:var(--ink);font:inherit;font-size:16px;padding:8px;box-sizing:border-box}
+#buku-tamu .field select{color-scheme:dark;min-height:42px}
+#buku-tamu .field select:invalid{color:#ae9e83}
+#buku-tamu .field select:focus{outline:1px solid var(--gold-bright);outline-offset:1px}
+#buku-tamu textarea{resize:vertical;min-height:70px}
+#buku-tamu .guest-privacy{font-size:13px;line-height:1.3;color:var(--muted);margin:0 0 9px}
+#buku-tamu .form-status{margin-top:5px;line-height:1.3}
+#buku-tamu .form-status:empty{display:none}
+#buku-tamu .comments{max-height:190px;overflow:auto;overscroll-behavior:contain}
+#buku-tamu .comment{overflow-wrap:anywhere}
+#buku-tamu .attendance-tag{display:inline-block;margin-left:8px;padding:2px 7px;font-size:12px;border:1px solid #94723c;border-radius:99px;color:var(--gold-bright);vertical-align:middle}
+#buku-tamu .comment small{display:block;font-size:12px;color:var(--muted)}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+</head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter></defs></svg><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div>
 <div class="cover-inner"><div class="eyebrow">Pawiwahan · Pernikahan</div><img class="gunungan ds-logo" src="assets/logo-ds.webp" alt="Monogram emas DS — Dewi dan Setia" width="600" height="600" decoding="async" fetchpriority="high">
 
@@ -230,10 +248,12 @@ button:focus-visible,a:focus-visible{outline-color:var(--gold-bright)}
 <div class="center"><div class="eyebrow">Ucapan &amp; doa</div><h2 class="section-title">Buku Tamu</h2><p class="lede">Tinggalkan ucapan dan doa terbaik untuk kami.</p></div>
 <div class="guest-layout"><form class="comment-form" id="commentForm">
 <div class="field"><label for="commentName">Nama</label><input id="commentName" name="name" maxlength="80" required placeholder="Nama Anda"></div>
-<div class="field"><label for="commentMessage">Ucapan &amp; doa</label><textarea id="commentMessage" name="message" maxlength="500" rows="4" required placeholder="Tuliskan ucapan dan doa Anda"></textarea></div>
+<div class="field"><label for="attendance">Konfirmasi Kehadiran</label><select id="attendance" name="attendance" required><option value="" selected disabled>Pilih kehadiran</option><option value="hadir">Hadir</option><option value="tidak_hadir">Tidak Hadir</option><option value="belum_pasti">Belum Pasti</option></select></div>
+<div class="field"><label for="commentMessage">Ucapan &amp; doa</label><textarea id="commentMessage" name="message" maxlength="500" rows="3" placeholder="Tuliskan ucapan dan doa Anda"></textarea></div>
+<p class="guest-privacy">Nama, kehadiran, dan ucapan akan tampil di buku tamu.</p>
 <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-<button class="submit-button" id="submitComment" type="submit">Kirim Ucapan</button><div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-</form><div><div class="eyebrow" style="color:#ead9b3;margin-bottom:11px">Ucapan keluarga &amp; sahabat</div><div class="comments" id="comments"><p class="empty-comments">Ucapan akan ditampilkan setelah buku tamu dibuka.</p></div></div></div>
+<button class="submit-button" id="submitComment" type="submit">Kirim</button><div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+</form><div><div class="eyebrow" style="color:#ead9b3;margin-bottom:11px">Ucapan keluarga &amp; sahabat</div><div class="comments" id="comments"><p class="empty-comments">Memuat ucapan…</p></div></div></div>
 </div></section><section class="section gift" id="hadiah"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap center">
 <div class="eyebrow">Tanda kasih</div><h2 class="section-title">Wedding Gift</h2>
 <p class="gift-intro">Doa restu Anda adalah hadiah terindah. Jika berkenan, tanda kasih dapat disampaikan melalui rekening berikut.</p>
@@ -247,21 +267,18 @@ const EVENT_DATE="2027-03-20T00:00:00+07:00";
 const recipientParam=new URLSearchParams(window.location.search).get("to");
 const recipientName=(recipientParam||"").trim();
 document.getElementById("recipientName").textContent=recipientName||"Bapak/Ibu/Saudara/i";
-const SUPABASE_URL="";
-const SUPABASE_PUBLISHABLE_KEY="";
-const TABLE_NAME="guestbook_comments";
+const GUESTBOOK_ENDPOINT="https://tyujewmxyezswzxygymx.supabase.co/functions/v1/wedding-dewi-setia-guestbook";
 document.querySelectorAll(".copyBank").forEach(function(button){button.addEventListener("click",async function(){const output=button.nextElementSibling;try{await navigator.clipboard.writeText(button.dataset.account);output.textContent="Nomor rekening berhasil disalin."}catch(error){output.textContent="Penyalinan tidak didukung oleh browser ini."}})});
 const countdown=document.getElementById("countdown"),target=new Date(EVENT_DATE).getTime();
 function updateCountdown(){const remaining=Math.max(0,target-Date.now()),values=[Math.floor(remaining/86400000),Math.floor(remaining/3600000)%24,Math.floor(remaining/60000)%60,Math.floor(remaining/1000)%60],labels=["Hari","Jam","Menit","Detik"];countdown.replaceChildren(...values.map(function(value,index){const box=document.createElement("div"),number=document.createElement("b"),label=document.createElement("span");number.textContent=String(value).padStart(2,"0");label.textContent=labels[index];box.append(number,label);return box}))}
 updateCountdown();setInterval(updateCountdown,1000);
-const dbReady=Boolean(SUPABASE_URL&&SUPABASE_PUBLISHABLE_KEY&&window.supabase),status=document.getElementById("formStatus"),submit=document.getElementById("submitComment"),comments=document.getElementById("comments");let db=null;
+const formStatus=document.getElementById("formStatus"),guestSubmit=document.getElementById("submitComment"),comments=document.getElementById("comments"),guestForm=document.getElementById("commentForm");
+const attendanceLabels={hadir:"Hadir",tidak_hadir:"Tidak Hadir",belum_pasti:"Belum Pasti"};
 function showEmpty(message){comments.replaceChildren();const p=document.createElement("p");p.className="empty-comments";p.textContent=message;comments.append(p)}
-function renderComments(rows){comments.replaceChildren();if(!rows.length){showEmpty("Belum ada ucapan. Jadilah yang pertama menyampaikan doa.");return}rows.forEach(function(row){const item=document.createElement("article"),name=document.createElement("strong"),message=document.createElement("p"),date=document.createElement("small");item.className="comment";name.textContent=row.guest_name;message.textContent=row.message;date.textContent=new Date(row.created_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});item.append(name,message,date);comments.append(item)})}
-async function loadComments(){const result=await db.from(TABLE_NAME).select("id,guest_name,message,created_at").eq("is_visible",true).order("created_at",{ascending:false}).limit(30);if(result.error){showEmpty("Ucapan belum dapat dimuat. Silakan coba lagi nanti.");return}renderComments(result.data||[])}
-if(dbReady){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);status.textContent="Ucapan tersimpan dan tampil di buku tamu.";submit.disabled=false;loadComments()}else{submit.disabled=true;status.textContent="Buku tamu belum dibuka."}
-document.getElementById("commentForm").addEventListener("submit",async function(event){event.preventDefault();if(!dbReady){status.textContent="Buku tamu belum dibuka.";return}const form=event.currentTarget;if(form.elements.website.value)return;const guest=document.getElementById("commentName").value.trim(),message=document.getElementById("commentMessage").value.trim();if(!guest||!message)return;submit.disabled=true;status.textContent="Mengirim ucapan…";const result=await db.from(TABLE_NAME).insert({guest_name:guest,message:message});if(result.error){status.textContent="Ucapan belum berhasil dikirim. Silakan coba lagi.";submit.disabled=false;return}form.reset();status.textContent="Terima kasih, ucapan Anda sudah tersimpan.";await loadComments();submit.disabled=false});
-
-
+function renderComments(rows){comments.replaceChildren();if(!rows.length){showEmpty("Belum ada ucapan. Jadilah yang pertama menyampaikan doa.");return}rows.forEach(function(row){const item=document.createElement("article"),name=document.createElement("strong"),tag=document.createElement("span"),date=document.createElement("small");item.className="comment";name.textContent=row.guest_name;tag.className="attendance-tag";tag.textContent=attendanceLabels[row.attendance]||"";item.append(name,tag);if(row.message){const message=document.createElement("p");message.textContent=row.message;item.append(message)}date.textContent=new Date(row.created_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});item.append(date);comments.append(item)})}
+async function loadComments(){try{const result=await fetch(GUESTBOOK_ENDPOINT,{cache:"no-store"});if(!result.ok)throw Error("load");const data=await result.json();if(!Array.isArray(data.comments))throw Error("load");renderComments(data.comments);return true}catch{showEmpty("Ucapan belum dapat dimuat. Silakan coba lagi nanti.");return false}}
+loadComments();
+guestForm.addEventListener("submit",async function(event){event.preventDefault();if(guestSubmit.disabled)return;const guest_name=document.getElementById("commentName").value.trim(),message=document.getElementById("commentMessage").value.trim(),attendance=document.getElementById("attendance").value;if(!guest_name||!attendanceLabels[attendance]){formStatus.textContent="Isi nama dan pilih kehadiran.";return}if(guestForm.elements.website.value)return;guestSubmit.disabled=true;formStatus.textContent="Mengirim…";try{const result=await fetch(GUESTBOOK_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({guest_name,message,attendance,website:guestForm.elements.website.value})});const data=await result.json();if(!result.ok||!data.ok){formStatus.textContent=data.error||"Belum berhasil dikirim. Silakan coba lagi.";return}guestForm.reset();formStatus.textContent="Terima kasih, konfirmasi Anda sudah tersimpan.";await loadComments()}catch{formStatus.textContent="Belum berhasil dikirim. Periksa koneksi dan coba lagi."}finally{guestSubmit.disabled=false}});
 
 const slides=[...document.querySelectorAll("main .section")],navItems=[...document.querySelectorAll(".nav-item")],navInner=document.querySelector(".nav-inner");
 const music=document.getElementById("weddingMusic"),musicToggle=document.getElementById("musicToggle"),autoToggle=document.getElementById("autoToggle"),invitation=document.getElementById("invitationPage");
