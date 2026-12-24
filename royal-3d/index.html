@@ -274,7 +274,7 @@ const EVENT_DATE="2027-03-20T00:00:00+07:00";
 const recipientParam=new URLSearchParams(window.location.search).get("to");
 const recipientName=(recipientParam||"").trim();
 document.getElementById("recipientName").textContent=recipientName||"Bapak/Ibu/Saudara/i";
-const GUESTBOOK_ENDPOINT="https://tyujewmxyezswzxygymx.supabase.co/functions/v1/wedding-dewi-setia-guestbook";
+const GUESTBOOK_ENDPOINT="https://yfpaakqtbtwfckoasnhk.supabase.co/functions/v1/wedding-dewi-setia-guestbook";
 document.querySelectorAll(".copyBank").forEach(function(button){button.addEventListener("click",async function(){const output=button.nextElementSibling;try{await navigator.clipboard.writeText(button.dataset.account);output.textContent="Nomor rekening berhasil disalin."}catch(error){output.textContent="Penyalinan tidak didukung oleh browser ini."}})});
 const countdown=document.getElementById("countdown"),target=new Date(EVENT_DATE).getTime();
 function updateCountdown(){const remaining=Math.max(0,target-Date.now()),values=[Math.floor(remaining/86400000),Math.floor(remaining/3600000)%24,Math.floor(remaining/60000)%60,Math.floor(remaining/1000)%60],labels=["Hari","Jam","Menit","Detik"];countdown.replaceChildren(...values.map(function(value,index){const box=document.createElement("div"),number=document.createElement("b"),label=document.createElement("span");number.textContent=String(value).padStart(2,"0");label.textContent=labels[index];box.append(number,label);return box}))}
@@ -432,7 +432,7 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
 
 // Anonymous page-visit count; unique browser ID is scoped to this invitation.
 (function(){
- const endpoint="https://tyujewmxyezswzxygymx.supabase.co/functions/v1/wedding-dewi-setia-visits";
+ const endpoint="https://yfpaakqtbtwfckoasnhk.supabase.co/functions/v1/wedding-dewi-setia-visits";
  const storageKey="wedding_dewi_setia_browser_v1";
  function uuid(){if(typeof crypto.randomUUID==="function")return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)}
  let visitor;
