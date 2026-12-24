@@ -429,4 +429,15 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
  if("IntersectionObserver" in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncPlay()},{threshold:.7}).observe(root.querySelector(".gallery-stage"))}else{visible=true;syncPlay()}
  show(0);syncPlay();
 })();
+
+// Anonymous page-visit count; unique browser ID is scoped to this invitation.
+(function(){
+ const endpoint="https://tyujewmxyezswzxygymx.supabase.co/functions/v1/wedding-dewi-setia-visits";
+ const storageKey="wedding_dewi_setia_browser_v1";
+ function uuid(){if(typeof crypto.randomUUID==="function")return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)}
+ let visitor;
+ try{visitor=localStorage.getItem(storageKey);if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitor||"")){visitor=uuid();localStorage.setItem(storageKey,visitor)}}catch{try{visitor=visitor||uuid()}catch{return}}
+ function track(){let id;try{id=uuid()}catch{return}const body=JSON.stringify({id,visitor_id:visitor});async function send(retry){try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true});if(!r.ok&&r.status>=500&&retry)setTimeout(()=>send(false),1200)}catch{if(retry)setTimeout(()=>send(false),1200)}}send(true)}
+ track();window.addEventListener("pageshow",e=>{if(e.persisted)track()});
+})();
 </script></body></html>
