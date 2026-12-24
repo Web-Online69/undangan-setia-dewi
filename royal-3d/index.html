@@ -179,17 +179,15 @@ button:focus-visible,a:focus-visible{outline-color:var(--gold-bright)}
 @media(max-width:420px){.cover::before,.section::before{inset:8px}}
 
 
-
-/* Automatic family reveal in the same portrait frame; no extra page or scroll. */
-.family-switch{position:relative;isolation:isolate}
-.family-switch .family-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:opacity .85s ease,transform .85s cubic-bezier(.22,.75,.24,1)}
-.family-switch .family-image-child{opacity:1;z-index:1;transform:scale(1)}
-.family-switch .family-image-parent{opacity:0;z-index:2;transform:translateY(12px) scale(1.025)}
-.family-switch.show-parents .family-image-child{opacity:0;transform:scale(.98)}
-.family-switch.show-parents .family-image-parent{opacity:1;transform:none}
-.family-switch-caption{position:absolute;bottom:7px;left:50%;transform:translate(-50%,6px);z-index:3;white-space:nowrap;border-radius:20px;background:#100d09e8;color:var(--gold-bright);padding:5px 11px;border:1px solid #b58d4a;font:600 11px/1.2 Manrope,Arial,sans-serif;opacity:0;transition:opacity .6s ease,transform .6s ease;pointer-events:none}
-.family-switch.show-parents .family-switch-caption{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){.family-switch .family-image,.family-switch-caption{transition:none!important;transform:none!important}}
+/* Full-frame parents portraits: a separate snap page after each child's introduction. */
+.family-section .section-title{font-size:clamp(34px,7vw,54px);margin:7px 0 18px}
+.family-section .family-photo{width:min(82%,330px,max(110px,calc((100svh - var(--navh) - 205px) * .6667)));height:auto;max-width:none;aspect-ratio:2/3;margin:0 auto 17px;border:4px double var(--gold);border-radius:46% 46% 10px 10px;overflow:hidden;background:#15120f}
+.family-section .family-photo img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.family-section .family-names{font:500 clamp(20px,4.5vw,27px)/1.28 "Cormorant Garamond",Georgia,serif;color:var(--gold-bright);margin:9px 0 0}
+#orang-tua-dewi .family-photo{--photo-x:-40px;--photo-y:20px;--photo-tilt:2deg}
+#orang-tua-setia .family-photo{--photo-x:40px;--photo-y:20px;--photo-tilt:-2deg}
+.family-nav{font-size:10px}
+@media(max-height:560px){.family-section .section-title{margin:4px 0 9px;font-size:32px}.family-section .family-photo{margin-bottom:9px}.family-section .family-names{font-size:18px;margin-top:5px}}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
@@ -211,7 +209,7 @@ button:focus-visible,a:focus-visible{outline-color:var(--gold-bright)}
 <h2 class="section-title">Dengan penuh rasa syukur</h2><div class="ornament">✿</div>
 <p class="intro-copy">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami. Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
 
-</div></section><section class="section bride" id="wanita"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="person-card"><div class="portrait-photo family-switch" data-family-switch="dewi"><img class="family-image family-image-child" src="assets/mempelai/dewi-sunda.webp" alt="Dewi dalam busana pengantin adat Sunda (edit AI)" width="720" height="1080" loading="lazy" decoding="async"><img class="family-image family-image-parent" src="assets/orang-tua/orang-tua-dewi.webp" alt="Foto orang tua Dewi — potret formal hasil penyuntingan AI" width="720" height="1080" loading="lazy" decoding="async" aria-hidden="true"><span class="family-switch-caption" aria-hidden="true">Orang Tua Dewi</span></div><div class="eyebrow">Mempelai wanita</div><h3>Dewi Rusnaningsih</h3><p class="parents">Putri dari Bapa Rusdi<br>&amp; Ibu Neti Karneti</p></div></div></section><section class="section groom" id="pria"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="person-card"><div class="portrait-photo family-switch" data-family-switch="setia"><img class="family-image family-image-child" src="assets/mempelai/setia-jawa.webp" alt="Setia dalam busana pengantin adat Jawa (edit AI)" width="720" height="1080" loading="lazy" decoding="async"><img class="family-image family-image-parent" src="assets/orang-tua/orang-tua-setia.webp" alt="Foto orang tua Setia — potret formal hasil penyuntingan AI" width="720" height="1080" loading="lazy" decoding="async" aria-hidden="true"><span class="family-switch-caption" aria-hidden="true">Orang Tua Setia</span></div><div class="eyebrow">Mempelai pria</div><h3>Setia Gunarif</h3><p class="parents">Putra dari Bapak Neno Suyano<br>&amp; Ibu Nonoh</p></div></div></section><section class="section schedule" id="acara"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap">
+</div></section><section class="section bride" id="wanita"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="person-card"><div class="portrait-photo"><img src="assets/mempelai/dewi-sunda.webp" alt="Dewi dalam busana pengantin adat Sunda (edit AI)" width="720" height="1080" loading="lazy" decoding="async"></div><div class="eyebrow">Mempelai wanita</div><h3>Dewi Rusnaningsih</h3><p class="parents">Putri dari Bapa Rusdi<br>&amp; Ibu Neti Karneti</p></div></div></section><section class="section family-section" id="orang-tua-dewi"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="eyebrow">Keluarga Mempelai</div><h2 class="section-title">Orang Tua Dewi</h2><figure class="portrait-photo family-photo"><img src="assets/orang-tua/orang-tua-dewi.webp" alt="Foto orang tua Dewi — potret formal hasil penyuntingan AI" width="720" height="1080" loading="lazy" decoding="async"></figure><p class="parents family-names">Bapa Rusdi<br>&amp; Ibu Neti Karneti</p></div></section><section class="section groom" id="pria"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="person-card"><div class="portrait-photo"><img src="assets/mempelai/setia-jawa.webp" alt="Setia dalam busana pengantin adat Jawa (edit AI)" width="720" height="1080" loading="lazy" decoding="async"></div><div class="eyebrow">Mempelai pria</div><h3>Setia Gunarif</h3><p class="parents">Putra dari Bapak Neno Suyano<br>&amp; Ibu Nonoh</p></div></div></section><section class="section family-section" id="orang-tua-setia"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="eyebrow">Keluarga Mempelai</div><h2 class="section-title">Orang Tua Setia</h2><figure class="portrait-photo family-photo"><img src="assets/orang-tua/orang-tua-setia.webp" alt="Foto orang tua Setia — potret formal hasil penyuntingan AI" width="720" height="1080" loading="lazy" decoding="async"></figure><p class="parents family-names">Bapak Neno Suyano<br>&amp; Ibu Nonoh</p></div></section><section class="section schedule" id="acara"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap">
 <div class="eyebrow">Rangkaian acara</div><h2 class="section-title">Akad &amp; Resepsi</h2>
 <div class="timeline">
 <article class="event-card"><div class="event-time">08.00</div><div><h3>Akad Nikah</h3><p>Sabtu, 20 Maret 2027 · WIB</p></div></article>
@@ -242,7 +240,7 @@ button:focus-visible,a:focus-visible{outline-color:var(--gold-bright)}
 <div class="gift-grid">
 <article class="gift-card"><div class="eyebrow">SeaBank</div><h3>Setia Gunarif</h3><p class="bank-number">901583538635</p><button class="copy-button copyBank" type="button" data-account="901583538635">Salin Nomor Rekening</button><span class="copy-feedback" aria-live="polite"></span></article>
 <article class="gift-card"><div class="eyebrow">SeaBank</div><h3>Dewi Rusnaningsih</h3><p class="bank-number">901341325151</p><button class="copy-button copyBank" type="button" data-account="901341325151">Salin Nomor Rekening</button><span class="copy-feedback" aria-live="polite"></span></article>
-</div></div></section><section class="section farewell" id="penutup"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="thanks">Terima kasih</div><p>Atas doa dan kehadiran yang diberikan.</p><p class="couple-sign">Dewi Rusnaningsih &amp; Setia Gunarif</p></div></section></main><div class="floating-tools"><button id="musicToggle" aria-label="Nyalakan musik" title="Musik">♫</button><button id="autoToggle" aria-label="Putar slide otomatis" title="Slide otomatis">▶</button></div><div class="slide-progress" id="slideProgress"></div><nav class="nav" aria-label="Navigasi undangan"><button class="nav-arrow" id="prevSlide" aria-label="Slide sebelumnya">‹</button><div class="nav-inner"><button class="nav-item" data-slide="ayat"><span aria-hidden="true">✧</span>Ayat</button><button class="nav-item" data-slide="undangan"><span aria-hidden="true">✉</span>Salam</button><button class="nav-item" data-slide="wanita"><span aria-hidden="true">♡</span>Dewi</button><button class="nav-item" data-slide="pria"><span aria-hidden="true">♡</span>Setia</button><button class="nav-item" data-slide="acara"><span aria-hidden="true">▦</span>Acara</button><button class="nav-item" data-slide="lokasi"><span aria-hidden="true">⌖</span>Lokasi</button><button class="nav-item" data-slide="kisah"><span aria-hidden="true">▧</span>Galeri</button><button class="nav-item" data-slide="buku-tamu"><span aria-hidden="true">☏</span>Ucapan</button><button class="nav-item" data-slide="hadiah"><span aria-hidden="true">◇</span>Hadiah</button><button class="nav-item" data-slide="penutup"><span aria-hidden="true">✓</span>Penutup</button></div><button class="nav-arrow" id="nextSlide" aria-label="Slide berikutnya">›</button></nav></div></div><script>
+</div></div></section><section class="section farewell" id="penutup"><div class="frame" aria-hidden="true"><img class="corner tl" src="assets/ukiran-3d.webp" alt=""><img class="corner tr" src="assets/ukiran-3d.webp" alt=""><img class="corner bl" src="assets/ukiran-3d.webp" alt=""><img class="corner br" src="assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="thanks">Terima kasih</div><p>Atas doa dan kehadiran yang diberikan.</p><p class="couple-sign">Dewi Rusnaningsih &amp; Setia Gunarif</p></div></section></main><div class="floating-tools"><button id="musicToggle" aria-label="Nyalakan musik" title="Musik">♫</button><button id="autoToggle" aria-label="Putar slide otomatis" title="Slide otomatis">▶</button></div><div class="slide-progress" id="slideProgress"></div><nav class="nav" aria-label="Navigasi undangan"><button class="nav-arrow" id="prevSlide" aria-label="Slide sebelumnya">‹</button><div class="nav-inner"><button class="nav-item" data-slide="ayat"><span aria-hidden="true">✧</span>Ayat</button><button class="nav-item" data-slide="undangan"><span aria-hidden="true">✉</span>Salam</button><button class="nav-item" data-slide="wanita"><span aria-hidden="true">♡</span>Dewi</button><button class="nav-item family-nav" data-slide="orang-tua-dewi" aria-label="Orang Tua Dewi"><span aria-hidden="true">♧</span>Ortu Dewi</button><button class="nav-item" data-slide="pria"><span aria-hidden="true">♡</span>Setia</button><button class="nav-item family-nav" data-slide="orang-tua-setia" aria-label="Orang Tua Setia"><span aria-hidden="true">♧</span>Ortu Setia</button><button class="nav-item" data-slide="acara"><span aria-hidden="true">▦</span>Acara</button><button class="nav-item" data-slide="lokasi"><span aria-hidden="true">⌖</span>Lokasi</button><button class="nav-item" data-slide="kisah"><span aria-hidden="true">▧</span>Galeri</button><button class="nav-item" data-slide="buku-tamu"><span aria-hidden="true">☏</span>Ucapan</button><button class="nav-item" data-slide="hadiah"><span aria-hidden="true">◇</span>Hadiah</button><button class="nav-item" data-slide="penutup"><span aria-hidden="true">✓</span>Penutup</button></div><button class="nav-arrow" id="nextSlide" aria-label="Slide berikutnya">›</button></nav></div></div><script>
 const EVENT_DATE="2027-03-20T00:00:00+07:00";
 
 
@@ -331,6 +329,8 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
   undangan:".bismillah,.eyebrow,.section-title,.ornament,.intro-copy",
   wanita:".portrait-photo,.person-card .eyebrow,.person-card h3,.person-card .parents",
   pria:".portrait-photo,.person-card .eyebrow,.person-card h3,.person-card .parents",
+  "orang-tua-dewi":".eyebrow,.section-title,.family-photo,.family-names",
+  "orang-tua-setia":".eyebrow,.section-title,.family-photo,.family-names",
   acara:".wrap>.eyebrow,.section-title,.event-card,.countdown",
   lokasi:".wrap>.eyebrow,.section-title,.location-card",
   kisah:".wrap>.eyebrow,.section-title,.story-card,.royal-gallery",
@@ -366,43 +366,6 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
  document.getElementById("openInvitation").addEventListener("click",schedule);
  document.addEventListener("scrollend",()=>{clearTimeout(revealTimer);revealSettled()},{passive:true});
 })();
-
-/* Show the child first, then automatically replace the photo with the parents.
-   Re-arm on revisiting the section; the name and parent text do not change. */
-(function(){
- const frames=[...document.querySelectorAll(".family-switch")];
- if(!frames.length)return;
- function update(frame,parent){
-  frame.classList.toggle("show-parents",parent);
-  frame.querySelector(".family-image-child").setAttribute("aria-hidden",String(parent));
-  frame.querySelector(".family-image-parent").setAttribute("aria-hidden",String(!parent));
- }
- const states=frames.map(frame=>({frame,section:frame.closest(".section"),timer:null,visible:false}));
- function stop(s){clearTimeout(s.timer);s.timer=null;s.visible=false;update(s.frame,false)}
- function start(s){
-  if(s.visible)return;
-  s.visible=true;
-  update(s.frame,false);
-  s.timer=setTimeout(()=>{
-   if(!s.visible||document.hidden)return;
-   const image=s.frame.querySelector(".family-image-parent");
-   if(image.complete&&image.naturalWidth){update(s.frame,true);return}
-   image.addEventListener("load",()=>{if(s.visible&&!document.hidden)update(s.frame,true)},{once:true});
-  },4200);
- }
- function check(){
-  if(!document.documentElement.classList.contains("invitation-open")||document.hidden){states.forEach(stop);return}
-  const nav=document.querySelector(".nav"),view=innerHeight-(nav?.getBoundingClientRect().height||0);
-  states.forEach(s=>{const r=s.section.getBoundingClientRect(),intersection=Math.max(0,Math.min(r.bottom,view)-Math.max(r.top,0));if(intersection>=Math.min(r.height,view)*.8)start(s);else if(intersection<Math.min(r.height,view)*.35)stop(s)});
- }
- let pending=false;
- function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;check()})}
- window.addEventListener("scroll",schedule,{passive:true});
- window.addEventListener("resize",schedule,{passive:true});
- document.addEventListener("visibilitychange",schedule);
- document.getElementById("openInvitation").addEventListener("click",schedule);
-})();
-
 /* Independent gallery playback, running only while the gallery is on screen. */
 (function(){
  const root=document.getElementById("royalGallery");if(!root)return;
