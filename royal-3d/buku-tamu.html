@@ -25,16 +25,16 @@
 </div></main>
 <script>
 const endpoint="https://yfpaakqtbtwfckoasnhk.supabase.co/functions/v1/wedding-dewi-setia-rekap";
-const key=location.hash.slice(1);
+
 const $=id=>document.getElementById(id);
 const labels={hadir:"Hadir",tidak_hadir:"Tidak Hadir",belum_pasti:"Belum Pasti"};
 let page=0,hasMore=false,pending=0;
 function setStatus(message,error=false){$("status").textContent=message;$("status").className=error?"error":"";$("status").hidden=!message}
 function renderRows(rows){const list=$("guests");list.replaceChildren();if(!rows.length){const p=document.createElement("p");p.className="empty";p.textContent="Belum ada konfirmasi pada pilihan ini.";list.append(p);return}
  for(const row of rows){const item=document.createElement("article");item.className="guest";const line=document.createElement("div");line.className="guest-line";const name=document.createElement("span");name.className="guest-name";name.textContent=row.guest_name;const tag=document.createElement("span");tag.className="tag "+(labels[row.attendance]?row.attendance:"");tag.textContent=labels[row.attendance]||"—";line.append(name,tag);item.append(line);if(row.message){const message=document.createElement("p");message.className="guest-message";message.textContent=row.message;item.append(message)}const date=document.createElement("div");date.className="date";date.textContent=new Date(row.created_at).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})+" WIB";item.append(date);list.append(item)}}
-async function load(target=0){const requestId=++pending;if(!/^[a-f0-9]{64}$/.test(key)){setStatus("Link akses tidak lengkap atau tidak valid. Buka link khusus pengelola.",true);return}
+async function load(target=0){const requestId=++pending;
  for(const id of ["prev","next","refresh","filter"])$(id).disabled=true;setStatus("Memuat rekap…");
- try{const url=new URL(endpoint);url.searchParams.set("page",String(target));url.searchParams.set("filter",$("filter").value);const r=await fetch(url,{headers:{"X-Guestbook-Key":key},cache:"no-store"});if(requestId!==pending)return;if(r.status===401||r.status===403){$("dashboard").hidden=true;setStatus("Link akses tidak valid.",true);return}if(!r.ok)throw Error("load");const data=await r.json();if(!data.summary||!Array.isArray(data.guests))throw Error("load");
+ try{const url=new URL(endpoint);url.searchParams.set("page",String(target));url.searchParams.set("filter",$("filter").value);const r=await fetch(url,{cache:"no-store"});if(requestId!==pending)return;if(r.status===401||r.status===403){$("dashboard").hidden=true;setStatus("Link akses tidak valid.",true);return}if(!r.ok)throw Error("load");const data=await r.json();if(!data.summary||!Array.isArray(data.guests))throw Error("load");
  if(target>0&&!data.guests.length)return await load(target-1);
  page=target;hasMore=data.hasMore===true;
  for(const id of ["total","hadir","tidak_hadir","belum_pasti"])$(id).textContent=String(data.summary[id]??0);
