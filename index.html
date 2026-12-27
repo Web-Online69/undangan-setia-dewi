@@ -657,6 +657,36 @@ html.invitation-open #kisah .royal-gallery.cinematic-collage {
 #kisah.section::before {display:none}
 #kisah .collage-group.collage-duo {grid-template-rows:minmax(0,1fr)}
 #kisah .collage-duo .collage-tile img {object-position:center 35%}
+
+/* Cinematic guestbook background — original photo, readable form and live wishes. */
+#buku-tamu.section {background:#252b22;border:0;overflow:clip}
+#buku-tamu.section > .frame {display:none}
+#buku-tamu.section::after {
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url("assets/guestbook-cinematic-original.webp") 40% center / cover no-repeat;
+  transform-origin:42% 40%;transform:scale(1);
+}
+#buku-tamu.section::before {
+  content:"";display:block;position:absolute;inset:0;z-index:1;pointer-events:none;border:0;box-shadow:none;
+  background:linear-gradient(180deg,rgba(10,13,10,.26),rgba(10,13,10,.45) 30%,rgba(10,13,10,.58) 70%,rgba(10,13,10,.76));
+}
+#buku-tamu.section > .wrap {text-shadow:0 2px 5px #000b}
+#buku-tamu .comment-form {
+  background:rgba(15,19,16,.68);border:1px solid rgba(245,226,184,.24);
+  box-shadow:0 7px 24px #0004;
+}
+#buku-tamu .field input,#buku-tamu .field textarea,#buku-tamu .field select {
+  background:rgba(8,11,9,.66);border-color:rgba(245,226,184,.34);color:#fff7e9;
+}
+#buku-tamu .field input::placeholder,#buku-tamu .field textarea::placeholder,#buku-tamu .field select:invalid {color:#ded3c1}
+#buku-tamu .guest-privacy,#buku-tamu .form-status,#buku-tamu .empty-comments,#buku-tamu .comment {color:#fff1d7}
+#buku-tamu .comments {background:rgba(15,19,16,.46);border-radius:9px;padding:5px 9px}
+.invitation-page:has(.nav-item[data-slide="buku-tamu"].active) #buku-tamu.section::after {
+  animation:cinematicPhotoMotion 6s ease-in-out infinite alternate;will-change:transform;
+}
+@media(prefers-reduced-motion:reduce) {
+  #buku-tamu.section::after {animation:none!important;transform:none;will-change:auto}
+}
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter><filter id="dewi-taupe-background" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
