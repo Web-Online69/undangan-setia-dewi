@@ -235,6 +235,40 @@ button:focus-visible,a:focus-visible{outline-color:var(--gold-bright)}
   #home.cover .ds-logo { scale: .60; }
 }
 
+
+/* One complete invitation page per visible screen, including when mobile browser chrome collapses. */
+html.invitation-open {
+  --slide-area: calc(100vh - var(--navh) - env(safe-area-inset-bottom,0px));
+  --slide-area: calc(100dvh - var(--navh) - env(safe-area-inset-bottom,0px));
+}
+html.invitation-open .site-shell { min-height: 100dvh; }
+html.invitation-open .invitation-page .section {
+  height: var(--slide-area);
+  min-height: var(--slide-area);
+  padding: clamp(22px, 4dvh, 48px) 24px clamp(38px, 6dvh, 56px);
+}
+html.invitation-open .invitation-page .section > .wrap {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  overscroll-behavior-y: auto;
+}
+html.invitation-open #wanita .portrait-photo,
+html.invitation-open #pria .portrait-photo {
+  height: clamp(125px, calc(var(--slide-area) - 190px), 370px);
+}
+html.invitation-open .family-section .family-photo {
+  width: min(82%, 330px, max(95px, calc((var(--slide-area) - 225px) * .6667)));
+}
+html.invitation-open #kisah .royal-gallery {
+  width: min(100%, 330px, max(130px, calc((var(--slide-area) - 305px) * .66)));
+}
+@media(max-width:420px) {
+  html.invitation-open .invitation-page .section { padding-left: 20px; padding-right: 20px; }
+}
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter></defs></svg><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div>
