@@ -549,6 +549,56 @@ html:not(.invitation-open) .site-shell { border-color: transparent; border-width
 #lokasi .location-card p { font-size:clamp(15px,4vw,19px); line-height:1.35; margin:6px 0 13px; color:#fff7ea; }
 .invitation-page:has(.nav-item[data-slide="lokasi"].active) #lokasi.section::after { animation: halfPortraitMotion 6s ease-in-out infinite alternate; will-change:transform; }
 @media(prefers-reduced-motion:reduce) { #lokasi.section::after { animation:none !important; transform:none; will-change:auto; } }
+
+/* Automatic portrait reveal: original full-length crop, opposite horizontal directions. */
+#wanita.section {
+  --half-image: url("assets/dewi-full-original.webp");
+  --portrait-offset: -48%;
+}
+#pria.section {
+  --half-image: url("assets/setia-full-original.webp");
+  --portrait-offset: 48%;
+}
+:is(#wanita,#pria).section::after {
+  background-position: center center;
+  transform-origin: center center;
+  transform: translateX(var(--portrait-offset));
+}
+#wanita.section::after {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 7%);
+  mask-image: linear-gradient(to left, transparent, #000 7%);
+}
+#pria.section::after {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%);
+  mask-image: linear-gradient(to right, transparent, #000 7%);
+}
+.invitation-page:has(.nav-item[data-slide="wanita"].active) #wanita.section::after,
+.invitation-page:has(.nav-item[data-slide="pria"].active) #pria.section::after {
+  animation: portraitReveal 9s ease-in-out infinite;
+  will-change: transform;
+}
+.invitation-page:has(.nav-item[data-slide="wanita"].active) #wanita.section > .wrap,
+.invitation-page:has(.nav-item[data-slide="pria"].active) #pria.section > .wrap {
+  animation: portraitNameReveal 9s ease-in-out infinite;
+}
+@keyframes portraitReveal {
+  0%, 20%, 100% { transform: translateX(var(--portrait-offset)); }
+  48%, 73% { transform: translateX(0); }
+}
+@keyframes portraitNameReveal {
+  0%, 18%, 98%, 100% { opacity: 1; }
+  30%, 85% { opacity: 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(#wanita,#pria).section::after {
+    animation: none !important; transform: none; -webkit-mask-image: none; mask-image: none;
+  }
+  :is(#wanita,#pria).section > .wrap {
+    animation: none !important; opacity: 1; position: absolute; bottom: clamp(35px,7vh,65px);
+    left: 0; right: 0; width: max-content; max-width: 90%; margin: auto;
+    padding: 10px 18px; background: rgba(35,25,20,.75); border-radius: 12px;
+  }
+}
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter><filter id="dewi-taupe-background" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
