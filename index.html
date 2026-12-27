@@ -398,9 +398,9 @@ html:not(.invitation-open) .site-shell { border-color: transparent; border-width
   }
 }
 
-/* Fourth screen: approved cinematic bridal portrait and name. */
+/* Fourth screen: exact original bride photo with non-generative CSS cinematic grading. */
 #wanita.section {
-  background: linear-gradient(180deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.04) 65%,rgba(0,0,0,.30) 83%,rgba(0,0,0,.73) 100%), url("assets/cinematic-dewi.webp") center center / cover no-repeat;
+  background: linear-gradient(180deg,rgba(0,0,0,.04) 0%,transparent 58%,rgba(0,0,0,.24) 82%,rgba(0,0,0,.75) 100%), radial-gradient(ellipse at 49% 42%,transparent 34%,rgba(45,19,10,.32) 100%), linear-gradient(125deg,rgba(250,185,112,.20),transparent 60%), url("assets/dewi-original.webp") center center / cover no-repeat;
   background-color: #30231d;
   justify-content: flex-end;
   padding: 14px 24px clamp(35px,6dvh,56px);
@@ -412,6 +412,7 @@ html:not(.invitation-open) .site-shell { border-color: transparent; border-width
 #wanita .person-card .eyebrow { color: #f8e5b0; text-shadow: 0 2px 6px #000b; }
 #wanita .person-card h3 { color: #fff0c4; font-size: clamp(29px,7vw,44px); margin: 6px 0 0; text-shadow: 0 2px 8px #000d; }
 #wanita.section::after {
+  filter: sepia(.32) saturate(1.22) contrast(1.07) brightness(1.04);
   content: ""; position: absolute; inset: 0; background: inherit; z-index: 0; pointer-events: none;
   transform-origin: 50% 48%; transform: scale(1);
 }
