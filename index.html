@@ -283,6 +283,43 @@ html.invitation-open #kisah .royal-gallery {
 #home.cover > .frame { display: none; }
 #home.cover::before { display: none; }
 html:not(.invitation-open) .site-shell { border-color: transparent; border-width: 0; }
+
+/* Second screen: cinematic couple portrait with the verse above their faces. */
+#ayat.section {
+  background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.48) 30%, rgba(0,0,0,.12) 52%, rgba(0,0,0,.10) 76%, rgba(0,0,0,.30) 100%), url("assets/cinematic-ayat.webp") center center / cover no-repeat;
+  background-color: #30231d;
+  justify-content: flex-start;
+  padding: clamp(20px,4dvh,44px) 24px 40px;
+}
+#ayat.section > .frame,
+#ayat.section::before,
+#ayat.section .mini-kayon { display: none; }
+#ayat.section > .wrap {
+  margin: 0 auto auto;
+  width: min(100%,440px);
+}
+#ayat .section-title {
+  font-size: clamp(32px,7vw,46px);
+  margin: 0 0 7px;
+  color: #f8e5b0;
+}
+#ayat .verse {
+  font-size: clamp(16px,4.4vw,22px);
+  line-height: 1.38;
+  color: #fff7ea;
+  margin: 0 auto;
+  text-shadow: 0 2px 7px #000c;
+}
+#ayat .verse span {
+  font-size: clamp(14px,3.6vw,17px);
+  color: #f5e0b3;
+  margin: 9px 0 0;
+}
+@media(max-height:560px) {
+  #ayat.section { padding-top: 14px; }
+  #ayat .section-title { font-size: 28px; }
+  #ayat .verse { font-size: 15px; }
+}
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter></defs></svg><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div>
