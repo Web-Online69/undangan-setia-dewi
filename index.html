@@ -269,6 +269,11 @@ html.invitation-open #kisah .royal-gallery {
 @media(max-width:420px) {
   html.invitation-open .invitation-page .section { padding-left: 20px; padding-right: 20px; }
 }
+
+/* Full-photo opening cover, no carved corners or gold border. */
+#home.cover > .frame { display: none; }
+#home.cover::before { display: none; }
+html:not(.invitation-open) .site-shell { border-color: transparent; border-width: 0; }
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter></defs></svg><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div>
