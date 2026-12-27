@@ -788,6 +788,49 @@ html.invitation-open #kisah .royal-gallery.cinematic-collage {
   #penutup .wrap > p {font-size:15px;margin:3px auto}
   #penutup .wrap > .couple-sign {margin-top:auto;font-size:18px}
 }
+
+/* Wedding gift: satin ribbon and envelope, cinematic background with readable bank cards. */
+#hadiah.section {background:#3a2c25;border:0;overflow:clip}
+#hadiah.section > .frame {display:none}
+#hadiah.section::after {
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url("assets/wedding-gift-cinematic.webp") center center / cover no-repeat;
+  transform-origin:54% 58%;transform:scale(1);
+}
+#hadiah.section::before {
+  content:"";display:block;position:absolute;inset:0;z-index:1;pointer-events:none;border:0;box-shadow:none;
+  background:linear-gradient(180deg,rgba(26,17,12,.52),rgba(26,17,12,.55) 45%,rgba(26,17,12,.64) 100%);
+}
+#hadiah.section > .wrap {text-shadow:0 2px 8px #160e09b0}
+#hadiah .section-title {color:#ffecd1;font-size:clamp(39px,9vw,55px);margin:5px 0 8px}
+#hadiah .gift-intro {font-size:clamp(16px,3.9vw,20px);line-height:1.35;margin:8px auto 14px;color:#fff6ea}
+#hadiah .gift-grid {gap:10px;margin:10px auto 0}
+#hadiah .gift-card {
+  padding:clamp(12px,2.5vw,18px);border-radius:13px;border:1px solid rgba(255,237,211,.42);
+  background:linear-gradient(135deg,rgba(48,34,26,.73),rgba(28,20,16,.80));
+  box-shadow:0 7px 24px #1a100b44;color:#fff6e9;
+}
+#hadiah .gift-card::after {display:none}
+#hadiah .gift-card .eyebrow {color:#f5d6ab;letter-spacing:.14em;font-size:12px}
+#hadiah .gift-card h3 {color:#fff1d8;line-height:1.17;font-size:clamp(22px,5.3vw,29px);margin:5px 0}
+#hadiah .bank-number {color:#fff9ef;letter-spacing:.075em;margin:5px 0 8px;font-size:clamp(16px,4vw,20px)}
+#hadiah .copy-button {
+  background:#ead4b5;color:#2f211a;border:0;border-radius:8px;
+  font-size:clamp(12px,3.1vw,15px);min-height:35px;
+}
+#hadiah .copy-feedback {color:#fff0c9}
+.invitation-page:has(.nav-item[data-slide="hadiah"].active) #hadiah.section::after {
+  animation:cinematicPhotoMotion 6s ease-in-out infinite alternate;will-change:transform;
+}
+@media(max-height:560px){
+  #hadiah .gift-card{padding:9px 12px}
+  #hadiah .gift-intro{font-size:15px;margin:5px auto 8px}
+  #hadiah .section-title{font-size:32px}
+  #hadiah .gift-grid{gap:7px;margin:7px auto 0}
+}
+@media(prefers-reduced-motion:reduce) {
+  #hadiah.section::after{animation:none!important;transform:none;will-change:auto}
+}
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter><filter id="dewi-taupe-background" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
