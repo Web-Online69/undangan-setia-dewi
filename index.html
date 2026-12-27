@@ -220,6 +220,21 @@ button:focus-visible,a:focus-visible{outline-color:var(--gold-bright)}
   background-color: #100f0d;
 }
 #home.cover .cover-inner { text-shadow: 0 1px 5px rgba(0,0,0,.75); }
+/* Keep the couple's faces unobstructed while preserving the rest of the cover layout. */
+#home.cover .cover-inner > .eyebrow:first-child,
+#home.cover .ds-logo {
+  translate: 0 clamp(-76px, -9svh, -32px);
+}
+#home.cover .ds-logo {
+  scale: .64;
+  transform-origin: top center;
+}
+@media(max-height:540px) {
+  #home.cover .cover-inner > .eyebrow:first-child,
+  #home.cover .ds-logo { translate: 0 -4svh; }
+  #home.cover .ds-logo { scale: .60; }
+}
+
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter></defs></svg><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div>
