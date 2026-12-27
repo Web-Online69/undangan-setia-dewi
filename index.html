@@ -397,6 +397,30 @@ html:not(.invitation-open) .site-shell { border-color: transparent; border-width
     will-change: auto;
   }
 }
+
+/* Fourth screen: approved cinematic bridal portrait and name. */
+#wanita.section {
+  background: linear-gradient(180deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.04) 65%,rgba(0,0,0,.30) 83%,rgba(0,0,0,.73) 100%), url("assets/cinematic-dewi.webp") center center / cover no-repeat;
+  background-color: #30231d;
+  justify-content: flex-end;
+  padding: 14px 24px clamp(35px,6dvh,56px);
+  border-top: 0;
+  overflow: clip;
+}
+#wanita.section > .frame, #wanita.section::before, #wanita.section .portrait-photo { display: none; }
+#wanita.section > .wrap { margin: auto auto 0; }
+#wanita .person-card .eyebrow { color: #f8e5b0; text-shadow: 0 2px 6px #000b; }
+#wanita .person-card h3 { color: #fff0c4; font-size: clamp(29px,7vw,44px); margin: 6px 0 0; text-shadow: 0 2px 8px #000d; }
+#wanita.section::after {
+  content: ""; position: absolute; inset: 0; background: inherit; z-index: 0; pointer-events: none;
+  transform-origin: 50% 48%; transform: scale(1);
+}
+.invitation-page:has(.nav-item[data-slide="wanita"].active) #wanita.section::after {
+  animation: cinematicPhotoMotion 6s ease-in-out infinite alternate; will-change: transform;
+}
+@media(prefers-reduced-motion:reduce) {
+  #wanita.section::after { animation: none !important; transform: none; will-change: auto; }
+}
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter></defs></svg><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div>
