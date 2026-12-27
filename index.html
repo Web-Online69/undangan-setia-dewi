@@ -320,6 +320,53 @@ html:not(.invitation-open) .site-shell { border-color: transparent; border-width
   #ayat .section-title { font-size: 28px; }
   #ayat .verse { font-size: 15px; }
 }
+
+/* Third screen: full cinematic portrait, with the greeting over the open floor. */
+#undangan.section {
+  background: linear-gradient(180deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.08) 43%, rgba(0,0,0,.30) 60%, rgba(0,0,0,.72) 82%, rgba(0,0,0,.83) 100%), url("assets/cinematic-salam.webp") center center / cover no-repeat;
+  background-color: #30231d;
+  justify-content: flex-end;
+  padding: 14px 24px clamp(32px,5.5dvh,50px);
+  border-top: 0;
+}
+#undangan.section > .frame,
+#undangan.section::before,
+#undangan.section .ornament { display: none; }
+#undangan.section > .wrap {
+  margin: auto auto 0;
+  width: min(100%,460px);
+  text-shadow: 0 1px 6px #000b;
+}
+#undangan .bismillah {
+  color: #fae4b2;
+  font-size: clamp(22px,5.4vw,30px);
+  line-height: 1.3;
+  margin: 0 0 6px;
+}
+#undangan .eyebrow {
+  color: #f5e0b3;
+  font-size: clamp(9px,2.5vw,12px);
+  line-height: 1.35;
+  letter-spacing: .07em;
+}
+#undangan .section-title {
+  color: #f8e5b0;
+  font-size: clamp(28px,7vw,44px);
+  line-height: 1.1;
+  margin: 8px 0 5px;
+}
+#undangan .intro-copy {
+  font-size: clamp(15px,4vw,20px);
+  color: #fff7ea;
+  line-height: 1.35;
+  margin: 0 auto;
+}
+@media(max-height:600px) {
+  #undangan.section { padding-bottom: 25px; }
+  #undangan .bismillah { font-size: 20px; }
+  #undangan .section-title { font-size: 27px; }
+  #undangan .intro-copy { font-size: 15px; }
+}
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter></defs></svg><div class="site-shell"><header class="cover" id="home"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div>
