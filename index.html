@@ -831,6 +831,8 @@ html.invitation-open #kisah .royal-gallery.cinematic-collage {
 @media(prefers-reduced-motion:reduce) {
   #hadiah.section::after{animation:none!important;transform:none;will-change:auto}
 }
+/* Hide floating playback controls on every invitation section. */
+.floating-tools { display: none !important; }
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter><filter id="dewi-taupe-background" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -967,7 +969,9 @@ document.getElementById("prevSlide").onclick=()=>{stopAuto();showSlide(current-1
 document.getElementById("nextSlide").onclick=()=>{stopAuto();showSlide(current+1)};
 musicToggle.onclick=()=>music.paused?music.play().catch(soundState):music.pause();
 autoToggle.onclick=toggleAuto;
-document.addEventListener("visibilitychange",()=>{if(document.hidden){music.pause();stopAuto()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){music.pause();stopAuto()}else if(opened&&music.paused){music.play().catch(soundState)}});
+// Retry playback on a normal user tap if the browser blocked automatic resumption.
+document.addEventListener("click",()=>{if(opened&&music.paused&&!document.hidden)music.play().catch(soundState)});
 window.addEventListener("wheel",stopAuto,{passive:true});
 /* One deliberate desktop wheel gesture = one compact page; long pages remain native. */
 let wheelLocked=false,wheelIdle=0,wheelDistance=0;
