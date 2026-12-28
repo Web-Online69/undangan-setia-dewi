@@ -919,6 +919,43 @@ html.invitation-open #kisah .royal-gallery.single-photo-gallery.is-landscape {wi
 @media(max-height:560px){
   html.invitation-open #kisah .royal-gallery.single-photo-gallery.is-landscape {width:min(47%,190px)}
 }
+
+/* Two individually tappable photos over the video, kept small and uncropped. */
+html.invitation-open #kisah .royal-gallery.cinematic-collage.pair-photo-gallery {
+  width:min(82%,350px);margin:auto 0 0 auto;
+}
+#kisah .pair-photo-gallery .collage-stage {
+  height:clamp(95px,23dvh,175px);aspect-ratio:auto;border-radius:0;background:transparent;box-shadow:none;overflow:visible;
+}
+#kisah .pair-photo-gallery .collage-group.pair-photo {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:7px;align-items:end;
+}
+#kisah .pair-photo-gallery .gallery-photo-button {
+  display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;width:100%;height:100%;padding:0;
+  border:0;border-radius:7px;background:transparent;box-shadow:none;overflow:hidden;
+}
+#kisah .pair-photo-gallery .gallery-photo-button img {
+  width:100%;height:100%;object-fit:contain;object-position:center;transform-origin:center center;filter:drop-shadow(0 4px 7px #0008);
+}
+#kisah .pair-photo-gallery .collage-group.is-active .gallery-photo-button img {
+  animation-name:galleryFullPhotoZoom;animation-duration:4.5s;
+}
+#kisah .pair-photo-gallery .collage-toolbar {margin:4px auto 0;min-height:30px;gap:6px}
+#kisah .pair-photo-gallery .collage-control,#kisah .pair-photo-gallery .gallery-play {width:30px;height:30px;font-size:19px}
+#kisah .pair-photo-gallery .gallery-play{font-size:13px}
+.gallery-lightbox {
+  position:fixed;inset:0;margin:auto;width:min(94vw,800px);max-width:94vw;max-height:90dvh;height:max-content;
+  border:0;padding:0;background:transparent;color:white;overflow:visible;z-index:1000;
+}
+.gallery-lightbox:not([open]){display:none}
+.gallery-lightbox[open]{display:grid;place-items:center}
+.gallery-lightbox::backdrop{background:rgba(0,0,0,.91)}
+.gallery-lightbox img{display:block;width:100%;max-width:100%;height:auto;max-height:84dvh;object-fit:contain;border-radius:6px}
+.gallery-lightbox-close{
+ position:absolute;z-index:2;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #ffffff77;
+ border-radius:50%;background:#111d;color:#fff;font:28px/1 Arial,sans-serif;padding:0;cursor:pointer;
+}
+@media(max-height:560px){#kisah .pair-photo-gallery .collage-stage {height:clamp(65px,20dvh,110px)}}
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter><filter id="dewi-taupe-background" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -974,29 +1011,19 @@ html.invitation-open #kisah .royal-gallery.single-photo-gallery.is-landscape {wi
 </div><div class="wrap center">
 <div class="eyebrow">Perjalanan kami</div><h2 class="section-title">Satu kisah, satu tujuan</h2>
 <div class="story-card">Setiap pertemuan memiliki ceritanya sendiri. Dengan rasa syukur, kami melangkah bersama menuju hari istimewa. Semoga awal perjalanan ini dipenuhi kasih, ketenteraman, dan keberkahan.</div>
-<div class="royal-gallery cinematic-collage single-photo-gallery" id="royalGallery" role="region" aria-label="Galeri foto Dewi dan Setia">
-<div class="gallery-stage collage-stage"><div class="collage-group single-photo is-active" role="group" aria-label="Foto 1 dari 20" aria-hidden="false"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348327.webp" alt="Foto bersama Dewi dan Setia 1" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 2 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="assets/galeri-tambahan/1000365855.webp" alt="Foto prewedding Dewi dan Setia 1" width="1536" height="1024" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 3 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348331.webp" alt="Foto bersama Dewi dan Setia 2" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 4 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="assets/galeri-tambahan/1000365851.webp" alt="Foto prewedding Dewi dan Setia 2" width="1536" height="1024" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 5 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348334.webp" alt="Foto bersama Dewi dan Setia 3" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 6 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="assets/galeri-tambahan/1000365839.webp" alt="Foto prewedding Dewi dan Setia 3" width="1536" height="1024" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 7 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348340.webp" alt="Foto bersama Dewi dan Setia 4" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 8 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="assets/galeri-tambahan/1000365833.webp" alt="Foto prewedding Dewi dan Setia 4" width="1536" height="1024" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 9 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348343.webp" alt="Foto bersama Dewi dan Setia 5" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 10 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="assets/galeri-tambahan/1000365841.webp" alt="Foto prewedding Dewi dan Setia 5" width="1536" height="1024" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 11 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348346.webp" alt="Foto bersama Dewi dan Setia 6" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 12 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="assets/galeri-tambahan/1000365847.webp" alt="Foto prewedding Dewi dan Setia 6" width="1536" height="1024" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 13 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348349.webp" alt="Foto bersama Dewi dan Setia 7" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 14 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="assets/galeri-tambahan/1000365831.webp" alt="Foto prewedding Dewi dan Setia 7" width="1024" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 15 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348358.webp" alt="Foto bersama Dewi dan Setia 8" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 16 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="assets/galeri-tambahan/1000365825.webp" alt="Foto prewedding Dewi dan Setia 8" width="1536" height="1024" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 17 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348352.webp" alt="Foto bersama Dewi dan Setia 9" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 18 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="assets/galeri-tambahan/1000365819.webp" alt="Foto prewedding Dewi dan Setia 9" width="864" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 19 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348355.webp" alt="Foto bersama Dewi dan Setia 10" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group single-photo" role="group" aria-label="Foto 20 dari 20" aria-hidden="true"><figure class="collage-tile"><img src="assets/galeri-tambahan/1000365822.webp" alt="Foto prewedding Dewi dan Setia 10" width="1536" height="1024" loading="lazy" decoding="async"></figure></div></div>
-<div class="gallery-toolbar collage-toolbar"><button class="collage-control gallery-prev" type="button" aria-label="Foto sebelumnya">‹</button><button type="button" class="gallery-play" aria-label="Jeda animasi foto">Ⅱ</button><span class="collage-count gallery-count" aria-label="Posisi foto">1 / 20</span><button class="collage-control gallery-next" type="button" aria-label="Foto berikutnya">›</button></div>
-</div>
+<div class="royal-gallery cinematic-collage pair-photo-gallery" id="royalGallery" role="region" aria-label="Galeri foto Dewi dan Setia">
+<div class="gallery-stage collage-stage"><div class="collage-group pair-photo is-active" role="group" aria-label="Pasangan foto 1 dari 10" aria-hidden="false"><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 1"><img src="/royal-3d/assets/galeri-sementara/1000348327.webp" alt="Foto bersama Dewi dan Setia 1" width="1021" height="1536" loading="lazy" decoding="async"></button><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 2"><img src="assets/galeri-tambahan/1000365855.webp" alt="Foto prewedding Dewi dan Setia 1" width="1536" height="1024" loading="lazy" decoding="async"></button></div>
+<div class="collage-group pair-photo" role="group" aria-label="Pasangan foto 2 dari 10" aria-hidden="true"><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 3"><img src="/royal-3d/assets/galeri-sementara/1000348331.webp" alt="Foto bersama Dewi dan Setia 2" width="1021" height="1536" loading="lazy" decoding="async"></button><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 4"><img src="assets/galeri-tambahan/1000365851.webp" alt="Foto prewedding Dewi dan Setia 2" width="1536" height="1024" loading="lazy" decoding="async"></button></div>
+<div class="collage-group pair-photo" role="group" aria-label="Pasangan foto 3 dari 10" aria-hidden="true"><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 5"><img src="/royal-3d/assets/galeri-sementara/1000348334.webp" alt="Foto bersama Dewi dan Setia 3" width="1021" height="1536" loading="lazy" decoding="async"></button><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 6"><img src="assets/galeri-tambahan/1000365839.webp" alt="Foto prewedding Dewi dan Setia 3" width="1536" height="1024" loading="lazy" decoding="async"></button></div>
+<div class="collage-group pair-photo" role="group" aria-label="Pasangan foto 4 dari 10" aria-hidden="true"><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 7"><img src="/royal-3d/assets/galeri-sementara/1000348340.webp" alt="Foto bersama Dewi dan Setia 4" width="1021" height="1536" loading="lazy" decoding="async"></button><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 8"><img src="assets/galeri-tambahan/1000365833.webp" alt="Foto prewedding Dewi dan Setia 4" width="1536" height="1024" loading="lazy" decoding="async"></button></div>
+<div class="collage-group pair-photo" role="group" aria-label="Pasangan foto 5 dari 10" aria-hidden="true"><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 9"><img src="/royal-3d/assets/galeri-sementara/1000348343.webp" alt="Foto bersama Dewi dan Setia 5" width="1021" height="1536" loading="lazy" decoding="async"></button><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 10"><img src="assets/galeri-tambahan/1000365841.webp" alt="Foto prewedding Dewi dan Setia 5" width="1536" height="1024" loading="lazy" decoding="async"></button></div>
+<div class="collage-group pair-photo" role="group" aria-label="Pasangan foto 6 dari 10" aria-hidden="true"><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 11"><img src="/royal-3d/assets/galeri-sementara/1000348346.webp" alt="Foto bersama Dewi dan Setia 6" width="1021" height="1536" loading="lazy" decoding="async"></button><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 12"><img src="assets/galeri-tambahan/1000365847.webp" alt="Foto prewedding Dewi dan Setia 6" width="1536" height="1024" loading="lazy" decoding="async"></button></div>
+<div class="collage-group pair-photo" role="group" aria-label="Pasangan foto 7 dari 10" aria-hidden="true"><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 13"><img src="/royal-3d/assets/galeri-sementara/1000348349.webp" alt="Foto bersama Dewi dan Setia 7" width="1021" height="1536" loading="lazy" decoding="async"></button><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 14"><img src="assets/galeri-tambahan/1000365831.webp" alt="Foto prewedding Dewi dan Setia 7" width="1024" height="1536" loading="lazy" decoding="async"></button></div>
+<div class="collage-group pair-photo" role="group" aria-label="Pasangan foto 8 dari 10" aria-hidden="true"><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 15"><img src="/royal-3d/assets/galeri-sementara/1000348358.webp" alt="Foto bersama Dewi dan Setia 8" width="1021" height="1536" loading="lazy" decoding="async"></button><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 16"><img src="assets/galeri-tambahan/1000365825.webp" alt="Foto prewedding Dewi dan Setia 8" width="1536" height="1024" loading="lazy" decoding="async"></button></div>
+<div class="collage-group pair-photo" role="group" aria-label="Pasangan foto 9 dari 10" aria-hidden="true"><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 17"><img src="/royal-3d/assets/galeri-sementara/1000348352.webp" alt="Foto bersama Dewi dan Setia 9" width="1021" height="1536" loading="lazy" decoding="async"></button><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 18"><img src="assets/galeri-tambahan/1000365819.webp" alt="Foto prewedding Dewi dan Setia 9" width="864" height="1536" loading="lazy" decoding="async"></button></div>
+<div class="collage-group pair-photo" role="group" aria-label="Pasangan foto 10 dari 10" aria-hidden="true"><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 19"><img src="/royal-3d/assets/galeri-sementara/1000348355.webp" alt="Foto bersama Dewi dan Setia 10" width="1021" height="1536" loading="lazy" decoding="async"></button><button type="button" class="collage-tile gallery-photo-button" aria-label="Perbesar foto 20"><img src="assets/galeri-tambahan/1000365822.webp" alt="Foto prewedding Dewi dan Setia 10" width="1536" height="1024" loading="lazy" decoding="async"></button></div></div>
+<div class="gallery-toolbar collage-toolbar"><button class="collage-control gallery-prev" type="button" aria-label="Foto sebelumnya">‹</button><button type="button" class="gallery-play" aria-label="Jeda animasi foto">Ⅱ</button><span class="collage-count gallery-count" aria-label="Pasangan foto">1 / 10</span><button class="collage-control gallery-next" type="button" aria-label="Foto berikutnya">›</button></div></div>
+<dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Foto diperbesar"><button class="gallery-lightbox-close" type="button" aria-label="Tutup foto">×</button><img id="galleryLightboxImage" alt=""></dialog>
 
 
 </div></section><section class="section guestbook" id="buku-tamu"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap">
@@ -1152,18 +1179,15 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
  const groups=[...root.querySelectorAll(".collage-group")],choices=[...root.querySelectorAll("[data-photo]")],play=root.querySelector(".gallery-play"),counter=root.querySelector(".collage-count");
  if(!groups.length||!play||!counter)return;
  const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
- let active=0,autoplay=!motion.matches,visible=false,timer=null;
+ let active=0,autoplay=!motion.matches,visible=false,timer=null,lightboxOpen=false;
  function show(index){
   active=(index+groups.length)%groups.length;
   groups.forEach((group,i)=>{group.classList.toggle("is-active",i===active);group.setAttribute("aria-hidden",String(i!==active))});
   choices.forEach((choice,i)=>{choice.classList.toggle("is-active",i===active);choice.setAttribute("aria-current",String(i===active))});
-  const picture=groups[active].querySelector("img");
-  const w=Number(picture?.getAttribute("width")),h=Number(picture?.getAttribute("height"));
-  if(w>0&&h>0){root.style.setProperty("--gallery-aspect",w+" / "+h);root.classList.toggle("is-landscape",w>h)}
   counter.textContent=(active+1)+" / "+groups.length;
  }
  function syncPlay(){
-  const running=autoplay&&visible&&!document.hidden;
+  const running=autoplay&&visible&&!document.hidden&&!lightboxOpen;
   root.classList.toggle("is-playing",running);
   play.textContent=autoplay?"Ⅱ":"▶";play.setAttribute("aria-label",autoplay?"Jeda animasi foto":"Putar animasi foto");
   if(timer!==null){clearInterval(timer);timer=null}
@@ -1174,6 +1198,17 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
  root.querySelector(".gallery-next").addEventListener("click",()=>select(active+1));
  choices.forEach(btn=>btn.addEventListener("click",()=>select(Number(btn.dataset.photo))));
  play.addEventListener("click",()=>{autoplay=!autoplay;syncPlay()});
+ const dialog=document.getElementById("galleryLightbox"),large=document.getElementById("galleryLightboxImage");
+ function closePhoto(){if(dialog.open&&typeof dialog.close==="function")dialog.close();else{dialog.removeAttribute("open");lightboxOpen=false;syncPlay()}}
+ root.querySelectorAll(".gallery-photo-button").forEach(button=>button.addEventListener("click",()=>{
+  const image=button.querySelector("img");large.src=image.currentSrc||image.src;large.alt=image.alt;
+  lightboxOpen=true;syncPlay();if(typeof dialog.showModal==="function"){if(!dialog.open)dialog.showModal()}else dialog.setAttribute("open","");
+ }));
+ dialog.querySelector(".gallery-lightbox-close").addEventListener("click",closePhoto);
+ dialog.addEventListener("click",e=>{if(e.target===dialog)closePhoto()});
+ dialog.addEventListener("close",()=>{lightboxOpen=false;syncPlay()});
+ dialog.addEventListener("wheel",e=>e.stopPropagation(),{passive:true});
+ dialog.addEventListener("keydown",e=>{if(e.key==="Escape"&&typeof dialog.close!=="function")closePhoto()});
  document.addEventListener("visibilitychange",syncPlay);
  if(motion.addEventListener)motion.addEventListener("change",e=>{if(e.matches){autoplay=false;syncPlay()}});
  if("IntersectionObserver" in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncPlay()},{threshold:.55}).observe(root.querySelector(".collage-stage"))}else{visible=true;syncPlay()}
