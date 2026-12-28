@@ -876,6 +876,20 @@ html.invitation-open #kisah .royal-gallery.cinematic-collage {
   position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;pointer-events:auto;
   padding:9px 16px;background:#201914dc;border:1px solid #e7c991;color:#fff1d2;border-radius:30px;
 }
+
+/* Keep the moving collage in front of the full-screen video background. */
+html.invitation-open #kisah .royal-gallery.cinematic-collage {
+  width:min(87%,400px);margin:clamp(8px,1.5dvh,13px) auto 0;
+}
+#kisah .collage-stage {height:clamp(140px,calc(var(--slide-area) - 285px),410px)}
+#kisah .collage-tile {box-shadow:0 4px 16px #0007}
+#kisah .collage-toolbar {margin-top:7px}
+#kisah.section::before {
+  background:linear-gradient(180deg,rgba(7,7,6,.66) 0%,rgba(7,7,6,.43) 22%,rgba(7,7,6,.17) 50%,rgba(7,7,6,.12) 75%,rgba(7,7,6,.33) 100%);
+}
+@media(max-height:560px){
+  #kisah .collage-stage{height:clamp(110px,calc(var(--slide-area) - 220px),250px)}
+}
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter><filter id="dewi-taupe-background" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -925,12 +939,18 @@ html.invitation-open #kisah .royal-gallery.cinematic-collage {
 </div><div class="countdown" id="countdown" aria-label="Hitung mundur"></div><button class="pill" id="calendarButton">Simpan Kalender</button></div></section><section class="section location" id="lokasi"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap center">
 <div class="eyebrow">Kami menantikan kehadiran Anda</div><h2 class="section-title">Lokasi Acara</h2>
 <div class="location-card"><div class="map-icon">⌖</div><div class="eyebrow">Petunjuk lokasi</div><h3>Auditorium Linggarjati</h3><p>4F9G+972, Linggarjati, Kec. Cilimus, Kabupaten Kuningan, Jawa Barat 45556</p><a class="pill" href="https://maps.app.goo.gl/PNEmtMKPnvRFgjTJ9" target="_blank" rel="noopener">Buka Google Maps</a></div>
-</div></section><section class="section story" id="kisah"><div class="video-gallery" id="royalGallery" role="region" aria-label="Video galeri Dewi dan Setia">
+</div></section><section class="section story" id="kisah"><div class="video-gallery" id="galleryVideoBackground" role="region" aria-label="Video galeri Dewi dan Setia">
 <video id="galleryVideo" class="gallery-video" src="assets/galeri-setiadewi.mp4" muted playsinline loop preload="metadata" aria-label="Video Dewi dan Setia"></video>
 <button type="button" class="gallery-video-fallback" id="galleryVideoFallback" hidden>Putar video</button>
 </div><div class="wrap center">
 <div class="eyebrow">Perjalanan kami</div><h2 class="section-title">Satu kisah, satu tujuan</h2>
 <div class="story-card">Setiap pertemuan memiliki ceritanya sendiri. Dengan rasa syukur, kami melangkah bersama menuju hari istimewa. Semoga awal perjalanan ini dipenuhi kasih, ketenteraman, dan keberkahan.</div>
+<div class="royal-gallery cinematic-collage" id="royalGallery" role="region" aria-label="Kolase foto Dewi dan Setia">
+<div class="gallery-stage collage-stage"><div class="collage-group is-active" role="group" aria-label="Kolase 1 dari 3" aria-hidden="false"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348327.webp" alt="Foto bersama Dewi dan Setia 1" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348331.webp" alt="Foto bersama Dewi dan Setia 2" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348334.webp" alt="Foto bersama Dewi dan Setia 3" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348340.webp" alt="Foto bersama Dewi dan Setia 4" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
+<div class="collage-group" role="group" aria-label="Kolase 2 dari 3" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348343.webp" alt="Foto bersama Dewi dan Setia 5" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348346.webp" alt="Foto bersama Dewi dan Setia 6" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348349.webp" alt="Foto bersama Dewi dan Setia 7" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348358.webp" alt="Foto bersama Dewi dan Setia 8" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
+<div class="collage-group collage-duo" role="group" aria-label="Kolase 3 dari 3" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348352.webp" alt="Foto bersama Dewi dan Setia 9" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348355.webp" alt="Foto bersama Dewi dan Setia 10" width="1021" height="1536" loading="lazy" decoding="async"></figure></div></div>
+<div class="gallery-toolbar collage-toolbar"><button class="collage-control gallery-prev" type="button" aria-label="Kolase sebelumnya">‹</button><button type="button" class="gallery-play" aria-label="Jeda animasi kolase">Ⅱ</button><div class="gallery-dots" role="group" aria-label="Pilih kolase"><button type="button" class="gallery-dot is-active" aria-label="Kolase 1" aria-current="true" data-photo="0"></button><button type="button" class="gallery-dot" aria-label="Kolase 2" aria-current="false" data-photo="1"></button><button type="button" class="gallery-dot" aria-label="Kolase 3" aria-current="false" data-photo="2"></button></div><span class="collage-count gallery-count" aria-label="Posisi kolase">1 / 3</span><button class="collage-control gallery-next" type="button" aria-label="Kolase berikutnya">›</button></div>
+</div>
 
 
 </div></section><section class="section guestbook" id="buku-tamu"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap">
@@ -1080,6 +1100,37 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
  document.getElementById("openInvitation").addEventListener("click",schedule);
  document.addEventListener("scrollend",()=>{clearTimeout(revealTimer);revealSettled()},{passive:true});
 })();
+/* Independent collage playback: pause both motion and changes when off screen. */
+(function(){
+ const root=document.getElementById("royalGallery");if(!root)return;
+ const groups=[...root.querySelectorAll(".collage-group")],choices=[...root.querySelectorAll("[data-photo]")],play=root.querySelector(".gallery-play"),counter=root.querySelector(".collage-count");
+ if(!groups.length||!play||!counter)return;
+ const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+ let active=0,autoplay=!motion.matches,visible=false,timer=null;
+ function show(index){
+  active=(index+groups.length)%groups.length;
+  groups.forEach((group,i)=>{group.classList.toggle("is-active",i===active);group.setAttribute("aria-hidden",String(i!==active))});
+  choices.forEach((choice,i)=>{choice.classList.toggle("is-active",i===active);choice.setAttribute("aria-current",String(i===active))});
+  counter.textContent=(active+1)+" / "+groups.length;
+ }
+ function syncPlay(){
+  const running=autoplay&&visible&&!document.hidden;
+  root.classList.toggle("is-playing",running);
+  play.textContent=autoplay?"Ⅱ":"▶";play.setAttribute("aria-label",autoplay?"Jeda animasi kolase":"Putar animasi kolase");
+  if(timer!==null){clearInterval(timer);timer=null}
+  if(running)timer=setInterval(()=>show(active+1),6500);
+ }
+ function select(index){show(index);syncPlay()}
+ root.querySelector(".gallery-prev").addEventListener("click",()=>select(active-1));
+ root.querySelector(".gallery-next").addEventListener("click",()=>select(active+1));
+ choices.forEach(btn=>btn.addEventListener("click",()=>select(Number(btn.dataset.photo))));
+ play.addEventListener("click",()=>{autoplay=!autoplay;syncPlay()});
+ document.addEventListener("visibilitychange",syncPlay);
+ if(motion.addEventListener)motion.addEventListener("change",e=>{if(e.matches){autoplay=false;syncPlay()}});
+ if("IntersectionObserver" in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncPlay()},{threshold:.55}).observe(root.querySelector(".collage-stage"))}else{visible=true;syncPlay()}
+ show(0);syncPlay();
+})();
+
 /* Video plays only when the gallery is the active, visible invitation page. */
 (function(){
  const section=document.getElementById("kisah"),video=document.getElementById("galleryVideo"),fallback=document.getElementById("galleryVideoFallback"),nav=document.querySelector('.nav-item[data-slide="kisah"]');
