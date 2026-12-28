@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Dewi & Setia — Undangan Pernikahan",
+  "short_name": "Dewi & Setia",
+  "description": "Kenangan pernikahan Dewi Rusnaningsih dan Setia Gunarif, 20 Maret 2027.",
+  "lang": "id-ID",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0a09",
+  "theme_color": "#0b0a09",
+  "icons": [
+    {
+      "src": "/assets/pwa/ds-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/ds-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/ds-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

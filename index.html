@@ -19,6 +19,12 @@
 <meta name="twitter:image" content="https://setiadewi.my.id/assets/setia-dewi-whatsapp.jpg">
 <title>Dewi & Setia — Undangan Pernikahan</title>
 <link rel="icon" type="image/webp" href="/royal-3d/assets/logo-ds.webp">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/pwa/ds-apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dewi &amp; Setia">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1344,4 +1350,11 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
  function track(){let id;try{id=uuid()}catch{return}const body=JSON.stringify({id,visitor_id:visitor});async function send(retry){try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true});if(!r.ok&&r.status>=500&&retry)setTimeout(()=>send(false),1200)}catch{if(retry)setTimeout(()=>send(false),1200)}}send(true)}
  track();window.addEventListener("pageshow",e=>{if(e.persisted)track()});
 })();
+
+// PWA installation and offline invitation shell; unrelated routes remain untouched.
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js", {scope:"/"}).catch(error => console.warn("PWA service worker:", error));
+  }, {once:true});
+}
 </script></body></html>
