@@ -890,6 +890,23 @@ html.invitation-open #kisah .royal-gallery.cinematic-collage {
 @media(max-height:560px){
   #kisah .collage-stage{height:clamp(110px,calc(var(--slide-area) - 220px),250px)}
 }
+
+/* Single portrait at a time: keep most of the full-screen video visible. */
+#kisah.section > .wrap {height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+html.invitation-open #kisah .royal-gallery.cinematic-collage.single-photo-gallery {
+  width:min(49%,200px,calc(max(100px,var(--slide-area) - 250px) * .6667));margin:auto 0 0 auto;
+}
+#kisah .single-photo-gallery .collage-stage {height:auto;aspect-ratio:2/3;border-radius:9px;overflow:hidden;box-shadow:0 5px 20px #0006}
+#kisah .single-photo-gallery .collage-group.single-photo {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0}
+#kisah .single-photo-gallery .collage-tile {border-radius:9px;box-shadow:none}
+#kisah .single-photo-gallery .collage-tile img {object-fit:cover;object-position:center center;transform-origin:center center}
+#kisah .single-photo-gallery .collage-toolbar {gap:5px;margin:5px auto 0;min-height:30px}
+#kisah .single-photo-gallery .collage-control,#kisah .single-photo-gallery .gallery-play {width:28px;height:28px;font-size:18px;background:#16120ee0}
+#kisah .single-photo-gallery .gallery-play {font-size:13px}
+#kisah .single-photo-gallery .collage-count {font-size:11px;color:#fff0d0}
+@media(max-height:560px) {
+  html.invitation-open #kisah .royal-gallery.cinematic-collage.single-photo-gallery{width:min(42%,160px,calc(max(85px,var(--slide-area) - 205px) * .6667))}
+}
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="royal-gold-cutout" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.08" result="gold"/><feComposite in="gold" in2="SourceAlpha" operator="in"/></filter><filter id="dewi-taupe-background" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -945,11 +962,18 @@ html.invitation-open #kisah .royal-gallery.cinematic-collage {
 </div><div class="wrap center">
 <div class="eyebrow">Perjalanan kami</div><h2 class="section-title">Satu kisah, satu tujuan</h2>
 <div class="story-card">Setiap pertemuan memiliki ceritanya sendiri. Dengan rasa syukur, kami melangkah bersama menuju hari istimewa. Semoga awal perjalanan ini dipenuhi kasih, ketenteraman, dan keberkahan.</div>
-<div class="royal-gallery cinematic-collage" id="royalGallery" role="region" aria-label="Kolase foto Dewi dan Setia">
-<div class="gallery-stage collage-stage"><div class="collage-group is-active" role="group" aria-label="Kolase 1 dari 3" aria-hidden="false"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348327.webp" alt="Foto bersama Dewi dan Setia 1" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348331.webp" alt="Foto bersama Dewi dan Setia 2" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348334.webp" alt="Foto bersama Dewi dan Setia 3" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348340.webp" alt="Foto bersama Dewi dan Setia 4" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group" role="group" aria-label="Kolase 2 dari 3" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348343.webp" alt="Foto bersama Dewi dan Setia 5" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348346.webp" alt="Foto bersama Dewi dan Setia 6" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348349.webp" alt="Foto bersama Dewi dan Setia 7" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348358.webp" alt="Foto bersama Dewi dan Setia 8" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
-<div class="collage-group collage-duo" role="group" aria-label="Kolase 3 dari 3" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348352.webp" alt="Foto bersama Dewi dan Setia 9" width="1021" height="1536" loading="lazy" decoding="async"></figure><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348355.webp" alt="Foto bersama Dewi dan Setia 10" width="1021" height="1536" loading="lazy" decoding="async"></figure></div></div>
-<div class="gallery-toolbar collage-toolbar"><button class="collage-control gallery-prev" type="button" aria-label="Kolase sebelumnya">‹</button><button type="button" class="gallery-play" aria-label="Jeda animasi kolase">Ⅱ</button><div class="gallery-dots" role="group" aria-label="Pilih kolase"><button type="button" class="gallery-dot is-active" aria-label="Kolase 1" aria-current="true" data-photo="0"></button><button type="button" class="gallery-dot" aria-label="Kolase 2" aria-current="false" data-photo="1"></button><button type="button" class="gallery-dot" aria-label="Kolase 3" aria-current="false" data-photo="2"></button></div><span class="collage-count gallery-count" aria-label="Posisi kolase">1 / 3</span><button class="collage-control gallery-next" type="button" aria-label="Kolase berikutnya">›</button></div>
+<div class="royal-gallery cinematic-collage single-photo-gallery" id="royalGallery" role="region" aria-label="Galeri foto Dewi dan Setia">
+<div class="gallery-stage collage-stage"><div class="collage-group single-photo is-active" role="group" aria-label="Foto 1 dari 10" aria-hidden="false"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348327.webp" alt="Foto bersama Dewi dan Setia 1" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
+<div class="collage-group single-photo" role="group" aria-label="Foto 2 dari 10" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348331.webp" alt="Foto bersama Dewi dan Setia 2" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
+<div class="collage-group single-photo" role="group" aria-label="Foto 3 dari 10" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348334.webp" alt="Foto bersama Dewi dan Setia 3" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
+<div class="collage-group single-photo" role="group" aria-label="Foto 4 dari 10" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348340.webp" alt="Foto bersama Dewi dan Setia 4" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
+<div class="collage-group single-photo" role="group" aria-label="Foto 5 dari 10" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348343.webp" alt="Foto bersama Dewi dan Setia 5" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
+<div class="collage-group single-photo" role="group" aria-label="Foto 6 dari 10" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348346.webp" alt="Foto bersama Dewi dan Setia 6" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
+<div class="collage-group single-photo" role="group" aria-label="Foto 7 dari 10" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348349.webp" alt="Foto bersama Dewi dan Setia 7" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
+<div class="collage-group single-photo" role="group" aria-label="Foto 8 dari 10" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348358.webp" alt="Foto bersama Dewi dan Setia 8" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
+<div class="collage-group single-photo" role="group" aria-label="Foto 9 dari 10" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348352.webp" alt="Foto bersama Dewi dan Setia 9" width="1021" height="1536" loading="lazy" decoding="async"></figure></div>
+<div class="collage-group single-photo" role="group" aria-label="Foto 10 dari 10" aria-hidden="true"><figure class="collage-tile"><img src="/royal-3d/assets/galeri-sementara/1000348355.webp" alt="Foto bersama Dewi dan Setia 10" width="1021" height="1536" loading="lazy" decoding="async"></figure></div></div>
+<div class="gallery-toolbar collage-toolbar"><button class="collage-control gallery-prev" type="button" aria-label="Foto sebelumnya">‹</button><button type="button" class="gallery-play" aria-label="Jeda animasi foto">Ⅱ</button><span class="collage-count gallery-count" aria-label="Posisi foto">1 / 10</span><button class="collage-control gallery-next" type="button" aria-label="Foto berikutnya">›</button></div>
 </div>
 
 
@@ -1116,9 +1140,9 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
  function syncPlay(){
   const running=autoplay&&visible&&!document.hidden;
   root.classList.toggle("is-playing",running);
-  play.textContent=autoplay?"Ⅱ":"▶";play.setAttribute("aria-label",autoplay?"Jeda animasi kolase":"Putar animasi kolase");
+  play.textContent=autoplay?"Ⅱ":"▶";play.setAttribute("aria-label",autoplay?"Jeda animasi foto":"Putar animasi foto");
   if(timer!==null){clearInterval(timer);timer=null}
-  if(running)timer=setInterval(()=>show(active+1),6500);
+  if(running)timer=setInterval(()=>show(active+1),4500);
  }
  function select(index){show(index);syncPlay()}
  root.querySelector(".gallery-prev").addEventListener("click",()=>select(active-1));
