@@ -854,20 +854,27 @@ html.invitation-open #kisah .royal-gallery.cinematic-collage {
   #penutup .wrap > .farewell-dedication.text-motion.motion-revealed {animation:none!important}
 }
 
-/* Portrait video gallery: native H.264 playback, keep the entire frame visible. */
-html.invitation-open #kisah .royal-gallery.video-gallery {
-  position:relative;width:min(100%,380px,calc(max(150px,var(--slide-area) - 225px) * .5625));
-  margin:clamp(8px,1.5dvh,14px) auto 0;aspect-ratio:9/16;overflow:hidden;border-radius:10px;background:#0e0c0b;
+/* Full-screen video background only on the gallery page. */
+#kisah.section {background:#100d0b;overflow:clip;justify-content:flex-start}
+#kisah.section > .video-gallery {
+  position:absolute;inset:0;z-index:0;overflow:hidden;background:#100d0b;pointer-events:none;
 }
 #kisah .gallery-video {
-  display:block;width:100%;height:100%;object-fit:contain;background:#100d0b;
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
 }
+#kisah.section::before {
+  content:"";display:block;position:absolute;inset:0;z-index:1;pointer-events:none;border:0;box-shadow:none;
+  background:linear-gradient(180deg,rgba(7,7,6,.69) 0%,rgba(7,7,6,.48) 24%,rgba(7,7,6,.10) 48%,transparent 68%,rgba(7,7,6,.23) 100%);
+}
+#kisah.section > .wrap {
+  position:relative;z-index:2;margin:0 auto auto;width:min(100%,460px);
+  text-shadow:0 2px 8px #000c;
+}
+#kisah .section-title {color:#fff0ca}
+#kisah .story-card {color:#fff5e4;background:none;border:0;box-shadow:none}
 #kisah .gallery-video-fallback {
-  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:2;
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;pointer-events:auto;
   padding:9px 16px;background:#201914dc;border:1px solid #e7c991;color:#fff1d2;border-radius:30px;
-}
-@media(max-height:560px){
-  html.invitation-open #kisah .royal-gallery.video-gallery {width:min(100%,300px,calc(max(100px,var(--slide-area) - 175px) * .5625))}
 }
 </style>
 </head>
@@ -918,13 +925,13 @@ html.invitation-open #kisah .royal-gallery.video-gallery {
 </div><div class="countdown" id="countdown" aria-label="Hitung mundur"></div><button class="pill" id="calendarButton">Simpan Kalender</button></div></section><section class="section location" id="lokasi"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap center">
 <div class="eyebrow">Kami menantikan kehadiran Anda</div><h2 class="section-title">Lokasi Acara</h2>
 <div class="location-card"><div class="map-icon">⌖</div><div class="eyebrow">Petunjuk lokasi</div><h3>Auditorium Linggarjati</h3><p>4F9G+972, Linggarjati, Kec. Cilimus, Kabupaten Kuningan, Jawa Barat 45556</p><a class="pill" href="https://maps.app.goo.gl/PNEmtMKPnvRFgjTJ9" target="_blank" rel="noopener">Buka Google Maps</a></div>
-</div></section><section class="section story" id="kisah"><div class="wrap center">
-<div class="eyebrow">Perjalanan kami</div><h2 class="section-title">Satu kisah, satu tujuan</h2>
-<div class="story-card">Setiap pertemuan memiliki ceritanya sendiri. Dengan rasa syukur, kami melangkah bersama menuju hari istimewa. Semoga awal perjalanan ini dipenuhi kasih, ketenteraman, dan keberkahan.</div>
-<div class="royal-gallery video-gallery" id="royalGallery" role="region" aria-label="Video galeri Dewi dan Setia">
+</div></section><section class="section story" id="kisah"><div class="video-gallery" id="royalGallery" role="region" aria-label="Video galeri Dewi dan Setia">
 <video id="galleryVideo" class="gallery-video" src="assets/galeri-setiadewi.mp4" muted playsinline loop preload="metadata" aria-label="Video Dewi dan Setia"></video>
 <button type="button" class="gallery-video-fallback" id="galleryVideoFallback" hidden>Putar video</button>
-</div>
+</div><div class="wrap center">
+<div class="eyebrow">Perjalanan kami</div><h2 class="section-title">Satu kisah, satu tujuan</h2>
+<div class="story-card">Setiap pertemuan memiliki ceritanya sendiri. Dengan rasa syukur, kami melangkah bersama menuju hari istimewa. Semoga awal perjalanan ini dipenuhi kasih, ketenteraman, dan keberkahan.</div>
+
 
 </div></section><section class="section guestbook" id="buku-tamu"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap">
 <div class="center"><div class="eyebrow">Ucapan &amp; doa</div><h2 class="section-title">Buku Tamu</h2><p class="lede">Tinggalkan ucapan dan doa terbaik untuk kami.</p></div>
