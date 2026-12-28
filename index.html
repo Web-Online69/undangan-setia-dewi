@@ -1125,41 +1125,14 @@ const formStatus=document.getElementById("formStatus"),guestSubmit=document.getE
 const attendanceLabels={hadir:"Hadir",tidak_hadir:"Tidak Hadir",belum_pasti:"Belum Pasti"};
 const guestPagination=document.getElementById("guestPagination"),guestPrev=document.getElementById("guestPrev"),guestNext=document.getElementById("guestNext"),guestPageLabel=document.getElementById("guestPageLabel");
 let guestPage=0,guestHasMore=false,guestLoadId=0;
-const guestDemo=new URLSearchParams(location.search).get("uji-ucapan")==="1";
-const guestDemoMessages=[
- "Selamat menempuh hidup baru, Dewi dan Setia. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.",
- "Barakallahu lakuma. Semoga Allah selalu memberkahi perjalanan rumah tangga kalian.",
- "Selamat atas pernikahannya! Semoga bahagia selamanya, sehat selalu dan dilancarkan segala urusannya.",
- "Semoga bahagia sampai tua bersama. Doa terbaik untuk kedua mempelai.",
- "Semoga hari istimewanya lancar dan penuh kebahagiaan. Semoga kalian selalu saling menjaga, saling menguatkan, dan diberi rezeki yang berkah dalam setiap langkah.",
- "Selamat menikah! Semoga menjadi pasangan yang selalu kompak dan dilimpahi kebahagiaan.",
- "Doa terbaik untuk Dewi dan Setia. Semoga cinta kalian semakin kuat setiap harinya.",
- "Alhamdulillah, selamat ya! Semoga acara berjalan lancar dari awal sampai akhir.",
- "Mohon maaf belum bisa memastikan kehadiran. Semoga pernikahannya diberkahi dan menjadi awal kehidupan yang indah.",
- "Selamat berbahagia. Semoga Allah mengaruniakan ketenteraman, kasih sayang dan keberkahan dalam keluarga kalian.",
- "Semoga langgeng sampai akhir hayat, dan selalu diberikan kesehatan, kesabaran serta kebahagiaan.",
- "Semoga seluruh rangkaian acara berjalan lancar. Turut berbahagia untuk kedua mempelai!"
-];
-const guestDemoRows=guestDemo?Array.from({length:100},(_,i)=>({
- guest_name:"Uji Tamu "+String(i+1).padStart(3,"0"),
- attendance:i%10===8?"belum_pasti":i%10===9?"tidak_hadir":"hadir",
- message:guestDemoMessages[i%guestDemoMessages.length],
- created_at:new Date(Date.now()-i*3600000).toISOString()
-})):null;
-if(guestDemo){
- const demoInfo=document.createElement("p");demoInfo.textContent="MODE UJI — 100 ucapan contoh, bukan data tamu asli.";
- demoInfo.style.cssText="color:#fff0d7;font-size:12px;margin:0 0 7px;line-height:1.3";
- comments.before(demoInfo);
-}
-
-function updateGuestPagination(){guestPagination.hidden=guestPage===0&&!guestHasMore;guestPrev.hidden=guestPage===0;guestNext.hidden=!guestHasMore;guestPageLabel.textContent="Halaman "+(guestPage+1)+(guestDemo?" / "+Math.max(1,Math.ceil(guestDemoRows.length/5)):"")}
+function updateGuestPagination(){guestPagination.hidden=guestPage===0&&!guestHasMore;guestPrev.hidden=guestPage===0;guestNext.hidden=!guestHasMore;guestPageLabel.textContent="Halaman "+(guestPage+1)}
 guestPrev.addEventListener("click",()=>{if(guestPage>0)loadComments(guestPage-1)});
 guestNext.addEventListener("click",()=>{if(guestHasMore)loadComments(guestPage+1)});
 function showEmpty(message){comments.replaceChildren();const p=document.createElement("p");p.className="empty-comments";p.textContent=message;comments.append(p)}
 function renderComments(rows){comments.replaceChildren();if(!rows.length){showEmpty("Belum ada ucapan. Jadilah yang pertama menyampaikan doa.");return}rows.forEach(function(row){const item=document.createElement("article"),name=document.createElement("strong"),tag=document.createElement("span"),date=document.createElement("small");item.className="comment";name.textContent=row.guest_name;tag.className="attendance-tag";tag.textContent=attendanceLabels[row.attendance]||"";item.append(name,tag);if(row.message){const message=document.createElement("p");message.textContent=row.message;item.append(message)}date.textContent=new Date(row.created_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});item.append(date);comments.append(item)})}
-async function loadComments(page=0){const requestId=++guestLoadId;guestPrev.disabled=true;guestNext.disabled=true;try{if(guestDemo){const maxPage=Math.max(0,Math.ceil(guestDemoRows.length/5)-1);guestPage=Math.min(Math.max(0,page),maxPage);guestHasMore=guestPage<maxPage;renderComments(guestDemoRows.slice(guestPage*5,guestPage*5+5));comments.scrollTop=0;updateGuestPagination();return true}const url=new URL(GUESTBOOK_ENDPOINT);url.searchParams.set("page",String(page));const result=await fetch(url,{cache:"no-store"});if(!result.ok)throw Error("load");const data=await result.json();if(requestId!==guestLoadId)return false;if(!Array.isArray(data.comments))throw Error("load");if(page>0&&!data.comments.length){return await loadComments(page-1)}guestPage=page;guestHasMore=data.hasMore===true;renderComments(data.comments.slice(0,5));comments.scrollTop=0;updateGuestPagination();return true}catch{if(requestId===guestLoadId){showEmpty("Ucapan belum dapat dimuat. Silakan coba lagi nanti.");updateGuestPagination()}return false}finally{if(requestId===guestLoadId){guestPrev.disabled=false;guestNext.disabled=false}}}
+async function loadComments(page=0){const requestId=++guestLoadId;guestPrev.disabled=true;guestNext.disabled=true;try{const url=new URL(GUESTBOOK_ENDPOINT);url.searchParams.set("page",String(page));const result=await fetch(url,{cache:"no-store"});if(!result.ok)throw Error("load");const data=await result.json();if(requestId!==guestLoadId)return false;if(!Array.isArray(data.comments))throw Error("load");if(page>0&&!data.comments.length){return await loadComments(page-1)}guestPage=page;guestHasMore=data.hasMore===true;renderComments(data.comments.slice(0,5));comments.scrollTop=0;updateGuestPagination();return true}catch{if(requestId===guestLoadId){showEmpty("Ucapan belum dapat dimuat. Silakan coba lagi nanti.");updateGuestPagination()}return false}finally{if(requestId===guestLoadId){guestPrev.disabled=false;guestNext.disabled=false}}}
 loadComments();
-guestForm.addEventListener("submit",async function(event){event.preventDefault();if(guestSubmit.disabled)return;const guest_name=document.getElementById("commentName").value.trim(),message=document.getElementById("commentMessage").value.trim(),attendance=document.getElementById("attendance").value;if(!guest_name||!attendanceLabels[attendance]){formStatus.textContent="Isi nama dan pilih kehadiran.";return}if(guestForm.elements.website.value)return;if(guestDemo){guestDemoRows.unshift({guest_name:"Uji: "+guest_name,message,attendance,created_at:new Date().toISOString()});guestForm.reset();formStatus.textContent="Ucapan contoh ditambahkan di layar ini saja.";await loadComments(0);return}guestSubmit.disabled=true;formStatus.textContent="Mengirim…";try{const result=await fetch(GUESTBOOK_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({guest_name,message,attendance,website:guestForm.elements.website.value})});const data=await result.json();if(!result.ok||!data.ok){formStatus.textContent=data.error||"Belum berhasil dikirim. Silakan coba lagi.";return}guestForm.reset();formStatus.textContent="Terima kasih, konfirmasi Anda sudah tersimpan.";await loadComments()}catch{formStatus.textContent="Belum berhasil dikirim. Periksa koneksi dan coba lagi."}finally{guestSubmit.disabled=false}});
+guestForm.addEventListener("submit",async function(event){event.preventDefault();if(guestSubmit.disabled)return;const guest_name=document.getElementById("commentName").value.trim(),message=document.getElementById("commentMessage").value.trim(),attendance=document.getElementById("attendance").value;if(!guest_name||!attendanceLabels[attendance]){formStatus.textContent="Isi nama dan pilih kehadiran.";return}if(guestForm.elements.website.value)return;guestSubmit.disabled=true;formStatus.textContent="Mengirim…";try{const result=await fetch(GUESTBOOK_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({guest_name,message,attendance,website:guestForm.elements.website.value})});const data=await result.json();if(!result.ok||!data.ok){formStatus.textContent=data.error||"Belum berhasil dikirim. Silakan coba lagi.";return}guestForm.reset();formStatus.textContent="Terima kasih, konfirmasi Anda sudah tersimpan.";await loadComments()}catch{formStatus.textContent="Belum berhasil dikirim. Periksa koneksi dan coba lagi."}finally{guestSubmit.disabled=false}});
 
 const slides=[...document.querySelectorAll("main .section")],navItems=[...document.querySelectorAll(".nav-item")],navInner=document.querySelector(".nav-inner");
 const music=document.getElementById("weddingMusic"),musicToggle=document.getElementById("musicToggle"),autoToggle=document.getElementById("autoToggle"),invitation=document.getElementById("invitationPage");
@@ -1190,7 +1163,7 @@ function stopAuto(){if(timer){clearInterval(timer);timer=null}autoToggle.textCon
 function toggleAuto(){if(timer){stopAuto();return}timer=setInterval(()=>{if(current>=slides.length-1)stopAuto();else showSlide(current+1)},10000);autoToggle.textContent="Ⅱ";autoToggle.setAttribute("aria-label","Jeda slide otomatis")}
 function soundState(){musicToggle.textContent=music.paused?"♪":"♫";musicToggle.setAttribute("aria-label",music.paused?"Nyalakan musik":"Matikan musik")}
 music.addEventListener("play",soundState);music.addEventListener("pause",soundState);
-document.getElementById("openInvitation").addEventListener("click",e=>{e.preventDefault();document.getElementById("home").hidden=true;invitation.hidden=false;opened=true;document.documentElement.classList.add("invitation-open");window.scrollTo({top:0,behavior:"instant"});setActive(0);if(guestDemo){const i=slides.findIndex(el=>el.id==="buku-tamu");if(i>=0){setActive(i);slides[i].scrollIntoView({block:"start",behavior:"instant"})}}music.play().catch(soundState)});
+document.getElementById("openInvitation").addEventListener("click",e=>{e.preventDefault();document.getElementById("home").hidden=true;invitation.hidden=false;opened=true;document.documentElement.classList.add("invitation-open");window.scrollTo({top:0,behavior:"instant"});setActive(0);music.play().catch(soundState)});
 navItems.forEach((el,i)=>el.addEventListener("click",()=>{stopAuto();showSlide(i)}));
 document.getElementById("prevSlide").onclick=()=>{stopAuto();showSlide(current-1)};
 document.getElementById("nextSlide").onclick=()=>{stopAuto();showSlide(current+1)};
@@ -1341,7 +1314,6 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
 
 // Anonymous page-visit count; unique browser ID is scoped to this invitation.
 (function(){
- if(guestDemo)return;
  const endpoint="https://yfpaakqtbtwfckoasnhk.supabase.co/functions/v1/wedding-dewi-setia-visits";
  const storageKey="wedding_dewi_setia_browser_v1";
  function uuid(){if(typeof crypto.randomUUID==="function")return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)}
