@@ -556,47 +556,52 @@ html:not(.invitation-open) .site-shell { border-color: transparent; border-width
 .invitation-page:has(.nav-item[data-slide="lokasi"].active) #lokasi.section::after { animation: halfPortraitMotion 6s ease-in-out infinite alternate; will-change:transform; }
 @media(prefers-reduced-motion:reduce) { #lokasi.section::after { animation:none !important; transform:none; will-change:auto; } }
 
-/* Seamless portrait pan: both original crops cover the entire viewport.
-   Crossfade between the half portrait and full portrait so shoulders are never masked. */
-#wanita.section { --full-image: url("assets/dewi-full-original.webp"); --portrait-inward: 6%; --portrait-start: -6%; --portrait-filter: url(#dewi-taupe-background); }
-#pria.section { --full-image: url("assets/setia-full-original.webp"); --portrait-inward: -6%; --portrait-start: 6%; --portrait-filter: url(#setia-black-background); }
-:is(#wanita,#pria).section::after {
-  background-position: center center; transform-origin: center center;
-  transform: none; opacity: 1; -webkit-mask-image: none; mask-image: none;
+/* Stable portraits: keep the original photo and its SVG colour filter on a
+   static inner layer; move only the outer composited layers. */
+#wanita.section { --full-image: url("assets/dewi-full-original.webp"); --portrait-inward: 4%; --portrait-start: -4%; --portrait-filter: url(#dewi-taupe-background); }
+#pria.section { --full-image: url("assets/setia-full-original.webp"); --portrait-inward: -4%; --portrait-start: 4%; --portrait-filter: url(#setia-black-background); }
+:is(#wanita,#pria).section { overflow:hidden; isolation:isolate; }
+:is(#wanita,#pria).section::after { content:none !important; animation:none !important; }
+:is(#wanita,#pria).section > .portrait-stage {
+  position:absolute; inset:0; overflow:hidden; z-index:0; pointer-events:none;
+  background:#77685e; isolation:isolate;
 }
-:is(#wanita,#pria).section > .portrait-full-reveal {
-  position:absolute; inset:0; z-index:0; pointer-events:none;
-  background:var(--full-image) center center / cover no-repeat;
-  filter:var(--portrait-filter); transform-origin:center center;
-  transform:translateX(var(--portrait-start)) scale(1.14);
+.portrait-stage .portrait-layer {
+  position:absolute; inset:0; transform-origin:center center;
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
 }
-.invitation-page:has(.nav-item[data-slide="wanita"].active) #wanita.section::after,
-.invitation-page:has(.nav-item[data-slide="pria"].active) #pria.section::after {
-  animation: portraitHalfPan 9s ease-in-out infinite; will-change: transform,opacity;
+.portrait-stage .portrait-image {
+  position:absolute; inset:0; background-position:center center; background-size:cover; background-repeat:no-repeat;
+  filter:var(--portrait-filter);
 }
-.invitation-page:has(.nav-item[data-slide="wanita"].active) #wanita.section > .portrait-full-reveal,
-.invitation-page:has(.nav-item[data-slide="pria"].active) #pria.section > .portrait-full-reveal {
-  animation: portraitFullPan 9s ease-in-out infinite; will-change:transform;
+.portrait-layer--full { z-index:0; transform:translate3d(var(--portrait-start),0,0) scale(1.11); }
+.portrait-layer--full .portrait-image { background-image:var(--full-image); }
+.portrait-layer--half { z-index:1; opacity:1; transform:translate3d(0,0,0) scale(1); }
+.portrait-layer--half .portrait-image { background-image:var(--half-image); }
+:is(#wanita,#pria).section.portrait-running .portrait-layer--half {
+  animation:portraitHalfPanStable 9s ease-in-out infinite; will-change:transform,opacity;
 }
-.invitation-page:has(.nav-item[data-slide="wanita"].active) #wanita.section > .wrap,
-.invitation-page:has(.nav-item[data-slide="pria"].active) #pria.section > .wrap {
-  animation: portraitNameReveal 9s ease-in-out infinite;
+:is(#wanita,#pria).section.portrait-running .portrait-layer--full {
+  animation:portraitFullPanStable 9s ease-in-out infinite; will-change:transform;
 }
-@keyframes portraitHalfPan {
-  0%, 20%, 100% { transform:translateX(0) scale(1); opacity:1; }
-  40%, 78% { transform:translateX(var(--portrait-inward)) scale(1.14); opacity:0; }
+:is(#wanita,#pria).section.portrait-running > .wrap {
+  animation:portraitNameStable 9s ease-in-out infinite;
 }
-@keyframes portraitFullPan {
-  0%, 20%, 100% { transform:translateX(var(--portrait-start)) scale(1.14); }
-  48%, 73% { transform:translateX(0) scale(1); }
+@keyframes portraitHalfPanStable {
+  0%, 18%, 100% { transform:translate3d(0,0,0) scale(1); opacity:1; }
+  43%, 75% { transform:translate3d(var(--portrait-inward),0,0) scale(1.11); opacity:0; }
 }
-@keyframes portraitNameReveal {
-  0%, 18%, 98%, 100% { opacity:1; }
-  30%, 85% { opacity:0; }
+@keyframes portraitFullPanStable {
+  0%, 18%, 100% { transform:translate3d(var(--portrait-start),0,0) scale(1.11); }
+  46%, 72% { transform:translate3d(0,0,0) scale(1); }
+}
+@keyframes portraitNameStable {
+  0%,18%,98%,100% { opacity:1; }
+  35%,82% { opacity:0; }
 }
 @media(prefers-reduced-motion:reduce) {
-  :is(#wanita,#pria).section::after { animation:none !important; transform:none; opacity:0; }
-  :is(#wanita,#pria).section > .portrait-full-reveal { animation:none !important; transform:none; }
+  :is(#wanita,#pria).section .portrait-layer--half { animation:none !important; opacity:0; }
+  :is(#wanita,#pria).section .portrait-layer--full { animation:none !important; transform:none; }
   :is(#wanita,#pria).section > .wrap {
     animation:none !important; opacity:1; position:absolute; bottom:clamp(35px,7vh,65px);
     left:0; right:0; width:max-content; max-width:90%; margin:auto;
@@ -1063,7 +1068,7 @@ html.invitation-open #kisah .royal-gallery.cinematic-collage.pair-photo-gallery 
 <h2 class="section-title">Dengan penuh rasa syukur</h2><div class="ornament">✿</div>
 <p class="intro-copy">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami. Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
 
-</div></section><section class="section bride" id="wanita"><div class="portrait-full-reveal" aria-hidden="true"></div><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="person-card"><div class="portrait-photo"><img src="/royal-3d/assets/mempelai/dewi-sunda.webp" alt="Dewi dalam busana pengantin adat Sunda (edit AI)" width="720" height="1080" loading="lazy" decoding="async"></div><div class="eyebrow">Mempelai wanita</div><h3>Dewi<br>Rusnaningsih</h3></div></div></section><section class="section family-section" id="orang-tua-dewi"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="eyebrow">Keluarga Mempelai</div><h2 class="section-title">Orang Tua Dewi</h2><figure class="portrait-photo family-photo"><img src="/royal-3d/assets/orang-tua/orang-tua-dewi.webp" alt="Foto orang tua Dewi — potret formal hasil penyuntingan AI" width="720" height="1080" loading="lazy" decoding="async"></figure><p class="parents family-names">Bapa Rusdi<br>&amp; Ibu Neti Karneti</p></div></section><section class="section groom" id="pria"><div class="portrait-full-reveal" aria-hidden="true"></div><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="person-card"><div class="portrait-photo"><img src="/royal-3d/assets/mempelai/setia-jawa.webp" alt="Setia dalam busana pengantin adat Jawa (edit AI)" width="720" height="1080" loading="lazy" decoding="async"></div><div class="eyebrow">Mempelai pria</div><h3>Setia<br>Gunarif</h3></div></div></section><section class="section family-section" id="orang-tua-setia"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="eyebrow">Keluarga Mempelai</div><h2 class="section-title">Orang Tua Setia</h2><figure class="portrait-photo family-photo"><img src="/royal-3d/assets/orang-tua/orang-tua-setia.webp" alt="Foto orang tua Setia — potret formal hasil penyuntingan AI" width="720" height="1080" loading="lazy" decoding="async"></figure><p class="parents family-names">Bapak Neno Suyano<br>&amp; Ibu Nonoh</p></div></section><section class="section schedule" id="acara"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap">
+</div></section><section class="section bride" id="wanita"><div class="portrait-stage" aria-hidden="true"><div class="portrait-layer portrait-layer--full"><div class="portrait-image"></div></div><div class="portrait-layer portrait-layer--half"><div class="portrait-image"></div></div></div><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="person-card"><div class="portrait-photo"><img src="/royal-3d/assets/mempelai/dewi-sunda.webp" alt="Dewi dalam busana pengantin adat Sunda (edit AI)" width="720" height="1080" loading="lazy" decoding="async"></div><div class="eyebrow">Mempelai wanita</div><h3>Dewi<br>Rusnaningsih</h3></div></div></section><section class="section family-section" id="orang-tua-dewi"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="eyebrow">Keluarga Mempelai</div><h2 class="section-title">Orang Tua Dewi</h2><figure class="portrait-photo family-photo"><img src="/royal-3d/assets/orang-tua/orang-tua-dewi.webp" alt="Foto orang tua Dewi — potret formal hasil penyuntingan AI" width="720" height="1080" loading="lazy" decoding="async"></figure><p class="parents family-names">Bapa Rusdi<br>&amp; Ibu Neti Karneti</p></div></section><section class="section groom" id="pria"><div class="portrait-stage" aria-hidden="true"><div class="portrait-layer portrait-layer--full"><div class="portrait-image"></div></div><div class="portrait-layer portrait-layer--half"><div class="portrait-image"></div></div></div><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="person-card"><div class="portrait-photo"><img src="/royal-3d/assets/mempelai/setia-jawa.webp" alt="Setia dalam busana pengantin adat Jawa (edit AI)" width="720" height="1080" loading="lazy" decoding="async"></div><div class="eyebrow">Mempelai pria</div><h3>Setia<br>Gunarif</h3></div></div></section><section class="section family-section" id="orang-tua-setia"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap"><div class="eyebrow">Keluarga Mempelai</div><h2 class="section-title">Orang Tua Setia</h2><figure class="portrait-photo family-photo"><img src="/royal-3d/assets/orang-tua/orang-tua-setia.webp" alt="Foto orang tua Setia — potret formal hasil penyuntingan AI" width="720" height="1080" loading="lazy" decoding="async"></figure><p class="parents family-names">Bapak Neno Suyano<br>&amp; Ibu Nonoh</p></div></section><section class="section schedule" id="acara"><div class="frame" aria-hidden="true"><img class="corner tl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner tr" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner bl" src="/royal-3d/assets/ukiran-3d.webp" alt=""><img class="corner br" src="/royal-3d/assets/ukiran-3d.webp" alt=""></div><div class="wrap">
 <div class="eyebrow">Rangkaian acara</div><h2 class="section-title">Akad &amp; Resepsi</h2>
 <div class="timeline">
 <article class="event-card"><div class="event-time">08.00</div><div><h3>Akad Nikah</h3><p>Sabtu, 20 Maret 2027 · WIB</p></div></article>
@@ -1200,8 +1205,6 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
  const selectors={
   ayat:".mini-kayon,.section-title,.verse",
   undangan:".bismillah,.eyebrow,.section-title,.ornament,.intro-copy",
-  wanita:".portrait-photo,.person-card .eyebrow,.person-card h3,.person-card .parents",
-  pria:".portrait-photo,.person-card .eyebrow,.person-card h3,.person-card .parents",
   "orang-tua-dewi":".eyebrow,.section-title,.family-photo,.family-names",
   "orang-tua-setia":".eyebrow,.section-title,.family-photo,.family-names",
   acara:".wrap>.eyebrow,.section-title,.event-card,.countdown",
@@ -1238,6 +1241,35 @@ document.getElementById("calendarButton").onclick=()=>{const lines=["BEGIN:VCALE
  window.addEventListener("resize",schedule,{passive:true});
  document.getElementById("openInvitation").addEventListener("click",schedule);
  document.addEventListener("scrollend",()=>{clearTimeout(revealTimer);revealSettled()},{passive:true});
+})();
+/* Portrait camera starts only after scroll/viewport settle, and is not tied
+   to transient nav highlights. Hysteresis prevents Safari from restarting
+   the animation when the browser chrome shifts a few pixels. */
+(function(){
+ const portraits=[document.getElementById("wanita"),document.getElementById("pria")];
+ const nav=document.querySelector(".nav");
+ let settleTimer=0;
+ function syncPortraits(){
+  if(!opened||document.hidden)return;
+  const viewport=window.visualViewport;
+  const view=Math.max(1,Math.min(window.innerHeight,viewport?viewport.height:window.innerHeight)-nav.getBoundingClientRect().height);
+  portraits.forEach(section=>{
+   const r=section.getBoundingClientRect();
+   const visible=Math.max(0,Math.min(r.bottom,view)-Math.max(r.top,0))/Math.max(1,Math.min(r.height,view));
+   if(visible>=.88)section.classList.add("portrait-running");
+   else if(visible<.30)section.classList.remove("portrait-running");
+  });
+ }
+ function schedule(){
+  clearTimeout(settleTimer);
+  settleTimer=setTimeout(syncPortraits,180);
+ }
+ window.addEventListener("scroll",schedule,{passive:true});
+ window.addEventListener("resize",schedule,{passive:true});
+ window.visualViewport?.addEventListener("resize",schedule,{passive:true});
+ document.addEventListener("visibilitychange",schedule);
+ document.getElementById("openInvitation").addEventListener("click",schedule);
+ schedule();
 })();
 /* Independent collage playback: pause both motion and changes when off screen. */
 (function(){
